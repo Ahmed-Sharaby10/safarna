@@ -1,0 +1,841 @@
+/* Colors and type */
+@font-face {
+  font-family: "DM Sans";
+  src: url(../vendor/dm-sans.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cairo;
+  src: url(../vendor/cairo.woff2);
+  font-weight: 200 1000;
+  font-display: swap;
+}
+:root {
+  --navy: #14213d;
+  --coral: #cc2140;
+  --red: #e6324c;
+  --muted: #566277;
+  --line: #dce1e8;
+  --cream: #fff8ef;
+  --mint: #73e2c4;
+}
+body {
+  font-family: "DM Sans", sans-serif;
+  color: var(--navy);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  caret-color: var(--coral);
+  font-variant-numeric: tabular-nums;
+}
+main {
+  flex: 1;
+}
+:lang(ar) {
+  font-family: Cairo, "DM Sans", sans-serif;
+  line-height: 1.65;
+}
+::selection {
+  background: var(--mint);
+  color: var(--navy);
+}
+html {
+  scrollbar-color: #9099a9 white;
+}
+.container {
+  max-width: 1220px;
+  width: 90%;
+  padding: 0;
+}
+h1,
+h2,
+h3,
+.brand {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+:lang(ar):is(h1, h2, h3, .brand) {
+  letter-spacing: normal;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 28px;
+}
+h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  margin: 0;
+}
+h3 {
+  font-size: 1.24rem;
+  margin-bottom: 6px;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+}
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+a:hover,
+button:hover,
+summary:hover {
+  color: var(--coral);
+}
+:focus-visible,
+.fields label:focus-within,
+.date-input:focus-within {
+  outline: 3px solid #0968be;
+  outline-offset: 3px;
+}
+[dir="rtl"] .bi-arrow-right::before {
+  transform: scaleX(-1);
+}
+.bi::before {
+  vertical-align: -0.12em;
+}
+.action,
+.outline {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 21px;
+  border-radius: 12px;
+  line-height: 1.4;
+  text-align: center;
+}
+.action {
+  background: var(--coral);
+  color: white;
+}
+.action:hover {
+  background: #ad1731;
+  color: white;
+}
+.outline {
+  border: 1px solid var(--line);
+  background: white;
+}
+.outline:hover {
+  border-color: var(--coral);
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.error:not(:empty) {
+  color: #a11327;
+  margin: 14px 0 0;
+  font-weight: 650;
+}
+.error:empty {
+  display: none;
+}
+
+/* Header and footer */
+.navbar {
+  background: white;
+  padding: 0;
+  font-size: 16px;
+  box-shadow: 0 1px 0 #14213d0a;
+}
+nav.container {
+  min-height: 82px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  font-size: 32px;
+  font-weight: 900;
+  gap: 5px;
+}
+.brand:hover {
+  color: inherit;
+}
+.navbar-nav,
+#account,
+#language {
+  align-items: center;
+  gap: clamp(18px, 2.3vw, 36px);
+}
+.navbar-nav a,
+#language {
+  font-weight: 650;
+}
+.navbar-nav a {
+  position: relative;
+  padding: 10px 0;
+}
+[aria-current="page"] {
+  color: var(--coral);
+}
+[aria-current="page"]::after {
+  content: "";
+  height: 3px;
+  background: var(--red);
+  position: absolute;
+  inset: 100% 0 auto;
+  border-radius: 5px;
+}
+#account,
+#language {
+  display: flex;
+  gap: 20px;
+}
+#account :is(.action, .outline) {
+  padding: 11px 24px;
+  border-radius: 30px;
+}
+#language {
+  gap: 8px;
+  margin-inline-start: auto;
+  font-size: 16px;
+}
+#language i {
+  font-size: 19px;
+}
+@media (min-width: 992px) {
+  .navbar-expand-lg .navbar-collapse {
+    display: contents !important;
+  }
+  .navbar-nav {
+    margin-inline-start: clamp(34px, 5vw, 85px);
+  }
+  #language {
+    order: 2;
+  }
+  #account {
+    order: 3;
+    margin-inline-start: 22px;
+  }
+  #account::before {
+    content: "";
+    width: 1px;
+    height: 24px;
+    background: var(--line);
+  }
+}
+footer {
+  padding: 32px 0;
+  background: var(--navy);
+  color: white;
+  font-size: 14px;
+}
+footer .brand {
+  font-size: 24px;
+}
+footer a:hover {
+  color: var(--mint);
+}
+footer .me-auto {
+  color: #d6ddea;
+}
+
+/* Giza panorama */
+.hero {
+  color: white;
+  position: relative;
+  background: #42688b;
+  isolation: isolate;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(10, 29, 54, 0.73), rgba(16, 43, 72, 0.38) 43%, transparent 75%),
+    url(../images/giza.webp) center 53% / cover;
+}
+[dir="rtl"] .hero::before {
+  transform: scaleX(-1);
+}
+.hero .container {
+  padding-block: clamp(76px, 7.5vw, 121px) 165px;
+}
+.hero h1 {
+  font-size: clamp(3rem, 5.6vw, 5.6rem);
+  font-weight: 850;
+  letter-spacing: -0.04em;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+.hero p {
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
+  font-weight: 500;
+  margin: 0;
+}
+.sweep {
+  position: relative;
+  white-space: nowrap;
+}
+.sweep::after {
+  content: "";
+  position: absolute;
+  top: 95%;
+  left: 0;
+  width: 100%;
+  height: 0.19em;
+  border-top: 0.078em solid #ffd166;
+  transform: rotate(-3deg);
+  border-radius: 60%;
+}
+
+/* Route search */
+.finder {
+  position: relative;
+  background: white;
+  border-radius: 22px;
+  padding: 24px 28px 28px;
+  box-shadow: 0 10px 34px #00000018;
+}
+.home .finder {
+  margin-top: -94px;
+}
+.modes {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 19px;
+}
+.modes button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border-radius: 30px;
+  color: var(--muted);
+}
+.modes i {
+  font-size: 19px;
+}
+.modes [aria-pressed="true"],
+.modes button:hover {
+  background: #ffedf0;
+  color: var(--coral);
+}
+.fields {
+  display: grid;
+  grid-template-columns: 2.4fr 1.03fr 1fr 1fr;
+  gap: 14px;
+}
+.cities {
+  position: relative;
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+.fields label,
+.date-input {
+  cursor: pointer;
+  min-width: 0;
+}
+.cities label {
+  flex: 1;
+}
+.fields > label,
+.cities label,
+.date-input {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  padding: 11px 15px;
+  border: 1px solid #d1d7e1;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.fields i {
+  grid-row: 1/3;
+  font-size: 21px;
+  color: var(--coral);
+}
+.fields select,
+.date-input strong {
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 750;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fields select {
+  cursor: pointer;
+  background: white;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  outline: none;
+  width: 100%;
+}
+.fields .cities label:last-child {
+  padding-inline-start: 27px;
+}
+#swap {
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: white;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#swap i {
+  font-size: 17px;
+  color: var(--navy);
+}
+#swap.swapped {
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+#swap:hover {
+  background: var(--cream);
+}
+.date-input {
+  position: relative;
+}
+#date {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+#date::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+#date:focus-visible {
+  opacity: 1;
+  inset: 24px 8px auto auto;
+  background: white;
+  border: 0;
+  width: calc(100% - 16px);
+  height: 32px;
+  outline: 0;
+}
+.date-input:has(:focus-visible) strong {
+  visibility: hidden;
+}
+#find {
+  font-size: 17px;
+  padding: 13px;
+}
+#find i {
+  color: white;
+  font-size: 18px;
+}
+
+/* Routes and tours */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 58px 0 24px;
+}
+.section-heading a,
+.text-link {
+  color: var(--coral);
+  font-weight: 750;
+}
+.section-heading i {
+  margin-inline-start: 5px;
+}
+.section-heading a:hover,
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.route,
+.tour {
+  display: block;
+  position: relative;
+  font-weight: 500;
+}
+.route img,
+.tour img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.route {
+  color: white;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.route img {
+  aspect-ratio: 1.17;
+}
+.route div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  background: linear-gradient(transparent 28%, #07152beb);
+}
+.route:hover {
+  color: white;
+}
+.route:hover div {
+  background: linear-gradient(transparent 16%, #07152b);
+}
+.route h3 {
+  font-size: clamp(16px, 1.48vw, 21px);
+}
+.route b {
+  color: #ffdd7b;
+}
+.tour img {
+  aspect-ratio: 1.7;
+  margin-bottom: 18px;
+}
+.tour p {
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.tour strong {
+  color: var(--coral);
+}
+.guide {
+  margin: 70px 0;
+  background: var(--cream);
+  padding: 50px 0;
+}
+.guide li::marker {
+  color: var(--coral);
+  font-weight: bold;
+}
+#faq {
+  margin-bottom: 80px;
+}
+details {
+  border-bottom: 1px solid var(--line);
+  padding-block: 20px;
+}
+summary {
+  font-weight: 700;
+  font-size: 18px;
+}
+details p {
+  max-width: 65ch;
+  margin: 14px 0 0;
+}
+
+/* Forms, journeys and tickets */
+.page {
+  padding: 52px 0 80px;
+  background: #f7f9fc;
+  overflow-wrap: anywhere;
+}
+.listing {
+  background: white;
+  display: grid;
+  align-items: center;
+  gap: 16px;
+  grid-template-columns: 1.3fr 1.15fr 1fr auto;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  padding: 24px;
+}
+.panel {
+  background: white;
+  border-radius: 18px;
+  padding: clamp(22px, 3vw, 40px);
+  max-width: 800px;
+  margin-inline: auto;
+  box-shadow: 0 7px 25px #14213d0b;
+}
+.narrow {
+  max-width: 500px;
+}
+.panel label {
+  display: block;
+  font-weight: 650;
+  margin-block: 14px;
+}
+.panel :is(input, select, textarea) {
+  display: block;
+  margin-top: 6px;
+  padding: 12px;
+  width: 100%;
+  min-width: 0;
+  background: white;
+  border: 1px solid #bcc4d0;
+  border-radius: 10px;
+  font-weight: 450;
+  color: var(--navy);
+}
+.panel :is(h1, h2) {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+.panel p {
+  color: var(--muted);
+}
+.panel .action {
+  width: 100%;
+  margin-block: 12px;
+}
+.panel img {
+  width: 100%;
+  max-height: 290px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+.panel h3 {
+  margin-top: 20px;
+}
+.line {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 12px 0;
+}
+.total {
+  border-top: 2px dashed var(--line);
+  padding-top: 16px;
+  font-size: 21px;
+  font-weight: 800;
+}
+.success {
+  background: #d1faee;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+  color: #114636;
+}
+#preview {
+  white-space: pre-wrap;
+}
+#admin .panel {
+  max-width: 100%;
+}
+.admin-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+}
+#admin label {
+  margin-block: 8px;
+}
+#admin summary {
+  color: var(--coral);
+}
+
+/* Tablet and mobile */
+@media (max-width: 1150px) {
+  .container {
+    width: 93%;
+  }
+  .fields {
+    gap: 9px;
+  }
+  .fields > label,
+  .cities label,
+  .date-input {
+    padding: 11px 9px;
+    column-gap: 7px;
+  }
+  #find {
+    font-size: 15px;
+    padding: 8px;
+  }
+  .finder {
+    padding: 20px;
+  }
+  .navbar {
+    font-size: 14px;
+  }
+  .brand {
+    font-size: 27px;
+  }
+  #account {
+    gap: 14px;
+  }
+  .route div {
+    padding: 14px;
+  }
+}
+@media (max-width: 991px) {
+  .container {
+    width: 90%;
+  }
+  nav.container {
+    min-height: 70px;
+  }
+  .navbar-toggler {
+    margin-inline-start: 12px;
+    border: 0;
+    padding: 5px;
+    font-size: 26px;
+  }
+  .navbar-nav,
+  #account {
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 16px;
+  }
+  #account {
+    align-items: center;
+    padding: 15px 0;
+    gap: 22px;
+  }
+  .fields {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .cities,
+  #find {
+    grid-column: 1/-1;
+  }
+  #find {
+    padding: 14px;
+    font-size: 16px;
+  }
+  .hero::before {
+    background-position: 60% center;
+  }
+  .listing {
+    grid-template-columns: 1fr 1fr;
+  }
+  .route img {
+    aspect-ratio: 1.35;
+  }
+  .route h3 {
+    font-size: 20px;
+  }
+  .home .finder {
+    margin-top: -105px;
+  }
+}
+@media (max-width: 650px) {
+  .brand {
+    font-size: 25px;
+  }
+  .brand img {
+    width: 30px;
+    height: 35px;
+  }
+  .hero .container {
+    padding-block: 48px 122px;
+  }
+  .hero::before {
+    background-image:
+      linear-gradient(115deg, #091c38bb, #091c3870 65%, #091c3800), url(../images/giza.webp);
+    background-position: 63% center;
+  }
+  .hero h1 {
+    font-size: clamp(35px, 10vw, 54px);
+    margin-bottom: 10px;
+  }
+  .hero p {
+    font-size: 15px;
+  }
+  .finder {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .modes {
+    margin-bottom: 14px;
+    gap: 3px;
+  }
+  .modes button {
+    font-size: 14px;
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .fields {
+    gap: 10px;
+  }
+  .fields > label,
+  .cities label,
+  .date-input {
+    display: block;
+    position: relative;
+    padding: 10px;
+    font-size: 12px;
+  }
+  .fields i {
+    font-size: 14px;
+    margin-inline-end: 4px;
+  }
+  .fields select,
+  .date-input strong {
+    display: block;
+    font-size: 14px;
+    margin-top: 2px;
+  }
+  .cities label:first-child {
+    padding-inline-end: 18px;
+  }
+  .fields .cities label:last-child {
+    padding-inline-start: 20px;
+  }
+  #swap {
+    width: 31px;
+    height: 31px;
+    z-index: 1;
+  }
+  #swap i {
+    margin: 0;
+    font-size: 15px;
+  }
+  .section-heading {
+    margin: 36px 0 18px;
+  }
+  .section-heading a {
+    font-size: 13px;
+  }
+  .section-heading i {
+    margin: 0;
+  }
+  h2 {
+    font-size: 22px;
+  }
+  .route img {
+    aspect-ratio: 0.83;
+  }
+  .route div {
+    padding: 10px;
+    font-size: 13px;
+  }
+  .route h3 {
+    font-size: 15px;
+  }
+  .guide {
+    margin: 42px 0;
+    padding: 34px 0;
+  }
+  .page {
+    padding: 28px 0 45px;
+  }
+  .listing,
+  .admin-fields {
+    grid-template-columns: 1fr;
+  }
+  footer .me-auto {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #swap {
+    transition: none;
+  }
+}

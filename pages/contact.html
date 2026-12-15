@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-ar="تواصل معنا | سفرنا">Contact us | Safarna</title>
+    <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css" id="bootstrap" />
+    <link rel="stylesheet" href="../assets/vendor/bootstrap-icons.css" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <link rel="icon" href="../assets/images/mark.svg" />
+  </head>
+  <body id="contact">
+    <header class="navbar navbar-expand-lg">
+      <nav class="container">
+        <a class="brand" href="../index.html">
+          <img src="../assets/images/mark.svg" width="39" height="43" alt="" />
+          <span data-ar="سفرنا">Safarna</span>
+        </a>
+        <button type="button" id="language">
+          <i class="bi bi-globe2"></i>
+          <span lang="ar" data-ar="English">العربية</span>
+        </button>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#menu"
+          aria-controls="menu"
+          aria-expanded="false"
+          aria-label="Menu / القائمة"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <div class="navbar-nav">
+            <a href="../index.html" data-ar="الرئيسية">Home</a>
+            <a href="trips.html" data-ar="رحلات الأتوبيس">Bus trips</a>
+            <a href="tours.html" data-ar="الجولات">Tours</a>
+            <a href="contact.html" data-ar="تواصل معنا">Contact us</a>
+          </div>
+          <div id="account">
+            <a href="sign-in.html" data-ar="دخول">Sign in</a>
+            <a class="action" href="sign-up.html" data-ar="حساب جديد">Sign up</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="page">
+      <div class="container">
+        <form class="panel narrow" id="contactForm">
+          <h1 data-ar="تواصل معنا">Contact us</h1>
+          <p data-ar="نموذج للتجربة فقط. استخدم بيانات تجريبية لمعاينة رسالتك دون إرسالها.">
+            This demo previews your message without sending it. Use sample details.
+          </p>
+          <label>
+            <span data-ar="الاسم">Name</span>
+            <input name="traveler" required maxlength="60" pattern=".*\S.*" dir="auto" />
+          </label>
+          <label>
+            <span data-ar="البريد الإلكتروني">Email</span>
+            <input
+              type="email"
+              name="email"
+              required
+              maxlength="100"
+              placeholder="name@example.com"
+              dir="ltr"
+            />
+          </label>
+          <label>
+            <span data-ar="الموضوع">Topic</span>
+            <select required name="topic">
+              <option value="" data-ar="اختر موضوعًا">Choose a topic</option>
+              <option value="bus" data-ar="رحلات الأتوبيس">Bus trips</option>
+              <option value="tour" data-ar="الجولات">Tours</option>
+              <option value="ticket" data-ar="الحجوزات">Bookings</option>
+              <option value="other" data-ar="موضوع آخر">Other</option>
+            </select>
+          </label>
+          <label>
+            <span data-ar="الرسالة">Message</span>
+            <textarea name="message" rows="4" maxlength="1000" required dir="auto"></textarea>
+          </label>
+          <button class="action" data-ar="معاينة الرسالة">Preview message</button>
+          <div id="preview" role="status"></div>
+        </form>
+      </div>
+    </main>
+    <footer>
+      <div class="container d-flex flex-wrap align-items-center gap-3">
+        <a class="brand" href="../index.html">
+          <img src="../assets/images/mark.svg" width="30" height="34" alt="" />
+          <span data-ar="سفرنا">Safarna</span>
+        </a>
+        <span class="me-auto" data-ar="مشروع تعليمي بأسعار وحجوزات تجريبية">
+          Course demo · Sample fares and bookings
+        </span>
+        <a href="../index.html#faq" data-ar="الأسئلة الشائعة">FAQs</a>
+        <a href="contact.html" data-ar="تواصل معنا">Contact us</a>
+      </div>
+    </footer>
+    <script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/language.js"></script>
+    <script src="../assets/js/storage.js"></script>
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/contact.js"></script>
+  </body>
+</html>
