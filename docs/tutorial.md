@@ -6,12 +6,12 @@ Each of the six members owns a working feature and learns how it connects to the
 
 | Member | Feature | Files | Small contribution to make and explain |
 | --- | --- | --- | --- |
-| 1 | Home and design | `index.html`, `assets/css/styles.css` | Add an FAQ about the 1 to 12 passenger limit using details and summary. Test it on a phone-sized screen. |
-| 2 | Bus search | `pages/trips.html`, `assets/js/search.js` | Add the group total below the unit fare in `busRow`, using `price(trip.fare * count)`. Search for two and three passengers to check it. |
-| 3 | Routes and schedules | `assets/js/data.js` | Change the Alexandria fare from 250 to 300. Check the homepage card, search result and booking total, then restore 250 for the demonstration. Explain how one loop creates the 10 departures for tomorrow. |
-| 4 | Accounts and contact | `pages/sign-in.html`, `pages/sign-up.html`, `pages/contact.html`, `assets/js/account.js`, `assets/js/contact.js` | Add a live character count below the message field. Try signing up twice with the same sample email and explain the error. |
-| 5 | Details and booking | `pages/details.html`, `pages/booking.html`, `assets/js/booking.js` | Add the unit fare times passenger count beside the total. Check two passengers at EGP 250 give EGP 500. |
-| 6 | Tickets and storage | `pages/confirmation.html`, `pages/my-bookings.html`, `assets/js/tickets.js`, `assets/js/storage.js` | Show the number of this traveler's tickets beside their name. Use `myTickets().length`, then check it increases after a confirmed booking. |
+| 1 | Home and design | `index.html`, `assets/css/styles.css`, Bootstrap classes | Add an FAQ about the 1 to 12 passenger limit using details and summary. Show the responsive grid and mobile menu. |
+| 2 | Data and departures | `assets/js/data.js` | Change the Alexandria fare from 250 to 300. Check the homepage, search result and total, then restore 250. Explain how one loop creates ten departures. |
+| 3 | Search and results | `pages/trips.html`, `assets/js/search.js` | Add the group total below the unit fare in `busRow`, using `price(trip.fare * count)`. Test two and three passengers. |
+| 4 | Details and booking | `pages/details.html`, `pages/booking.html`, `assets/js/booking.js` | Show the unit fare times passenger count beside the total. Explain the availability check and the `bookingSaved` flag. |
+| 5 | Accounts and contact | `pages/sign-in.html`, `pages/sign-up.html`, `pages/contact.html`, `assets/js/account.js`, `assets/js/contact.js` | Add a live character count below the message field. Show duplicate-email validation and the return to checkout after sign-in. |
+| 6 | Tickets and storage | `pages/confirmation.html`, `pages/my-bookings.html`, `assets/js/tickets.js`, `assets/js/storage.js` | Show this traveler's ticket count with `myTickets().length`. Explain `filter`, browser storage and reopening a ticket. |
 
 Keep changes to the named function when members share a file. Each member shows their code change, a screenshot and the steps they used to check it.
 
@@ -33,11 +33,13 @@ Read [the booking explanation](EXPLANATION.md). Everyone should be able to trace
 Use the same site address and browser for the whole demonstration.
 
 - Member 1 opens the homepage and shows the mobile menu and responsive cards.
-- Member 2 searches Cairo to Alexandria tomorrow for two passengers.
-- Member 3 opens `data.js`, shows the Alexandria fare and duration in `routes`, then opens the bus details to explain the departure and arrival times.
-- Member 4 signs in with Try traveler demo when checkout asks for a profile.
-- Member 5 changes the count, explains EGP 250 times two and confirms the booking.
-- Member 6 refreshes the ticket, reopens it from My bookings and explains browser storage.
+- Member 2 opens `data.js` and explains one route's fare, duration and tomorrow's departure date.
+- Member 3 searches Cairo to Alexandria tomorrow for two passengers and opens the details.
+- Member 4 changes the count, explains EGP 250 times two and chooses Book now.
+- Member 5 signs in with Try traveler demo so the selected checkout reopens.
+- Member 4 confirms the booking. Member 6 refreshes the ticket, opens it from My bookings and explains browser storage.
+
+Use Live Server or the localhost command in [the project plan](PLAN.md). Browser storage is associated with the site address, so use the same browser, host and port throughout the demonstration. All ten sample trips leave tomorrow in Egypt. Searching another date returns zero matching departures.
 
 ## Practice together
 

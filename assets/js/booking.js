@@ -80,29 +80,31 @@ function showReservation() {
   input.oninput = updateTotal;
   updateTotal();
   window.addEventListener("storage", updateTotal);
-  form.onsubmit = async function (event) {
+  let bookingSaved = false;
+
+  form.onsubmit = function (event) {
     event.preventDefault();
+
+    // Ignore a second click after this form has saved its booking.
+    if (bookingSaved) {
+      return;
+    }
+
+    // Read the latest seat count before continuing.
+    updateTotal();
+    if (button.disabled) {
+      return;
+    }
+
     const count = Number(input.value);
     if (page === "details") {
       location.href = "booking.html?id=" + trip.id + "&count=" + count;
       return;
     }
+
+    bookingSaved = true;
     button.disabled = true;
-    // Recheck availability immediately before saving the ticket.
-    function confirm() {
-      updateTotal();
-      if (button.disabled) {
-        return;
-      }
-      button.disabled = true;
-      saveBooking(trip, count);
-    }
-    // A browser lock lets tabs take turns when confirming bookings.
-    if (navigator.locks) {
-      await navigator.locks.request("safarna-booking", confirm);
-    } else {
-      confirm();
-    }
+    saveBooking(trip, count);
   };
 }
 

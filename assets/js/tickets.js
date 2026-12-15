@@ -1,15 +1,15 @@
 function myTickets() {
-  const tickets = [];
-  for (const ticket of readList("bookings")) {
+  const bookings = readList("bookings");
+  const tickets = bookings.filter(function (ticket) {
     const belongsToTraveler = ticket.email === profile.email && ticket.demo === profile.demo;
     const isBusTicket = Boolean(ticket.trip.end);
+    return belongsToTraveler && isBusTicket;
+  });
 
-    if (belongsToTraveler && isBusTicket) {
-      // Older bus tickets stored the meeting point in two languages.
-      if (Array.isArray(ticket.trip.point)) {
-        ticket.trip.point = ticket.trip.point[0];
-      }
-      tickets.push(ticket);
+  // Older bus tickets stored the meeting point in two languages.
+  for (const ticket of tickets) {
+    if (Array.isArray(ticket.trip.point)) {
+      ticket.trip.point = ticket.trip.point[0];
     }
   }
   return tickets;

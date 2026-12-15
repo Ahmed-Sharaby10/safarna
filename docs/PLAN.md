@@ -55,7 +55,7 @@ HTML provides forms and page structure. Bootstrap provides the grid, spacing and
 
 `storage.js` reads and saves lists in localStorage. Profiles and bookings stay in the same browser. The active traveler and pending booking use sessionStorage. Contact us displays a local message preview. Accounts use sample names and emails, and tickets are practice reservations.
 
-Availability equals trip capacity minus booked passengers. Checkout checks it again before saving. On browsers that support Web Locks, confirmations from tabs sharing this site run one at a time.
+Availability equals trip capacity minus booked passengers. Checkout checks it again before saving. A flag prevents the same form from saving twice. Demonstrate booking in one tab at a time.
 
 ## Team study
 
