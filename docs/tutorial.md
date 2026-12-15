@@ -8,7 +8,7 @@ Each of the six members owns a working feature and learns how it connects to the
 | --- | --- | --- | --- |
 | 1 | Home and design | `index.html`, `assets/css/styles.css` | Add an FAQ about the 1 to 12 passenger limit using details and summary. Test it on a phone-sized screen. |
 | 2 | Bus search | `pages/trips.html`, `assets/js/search.js` | Add the group total below the unit fare in `busRow`, using `price(trip.fare * count)`. Search for two and three passengers to check it. |
-| 3 | Routes and schedules | `assets/js/data.js` | Change the Alexandria fare from 250 to 300. Check the homepage card, search result and booking total, then restore 250 for the demonstration. Explain how the date loop generates departures. |
+| 3 | Routes and schedules | `assets/js/data.js` | Change the Alexandria fare from 250 to 300. Check the homepage card, search result and booking total, then restore 250 for the demonstration. Explain how one loop creates the 10 departures for tomorrow. |
 | 4 | Accounts and contact | `pages/sign-in.html`, `pages/sign-up.html`, `pages/contact.html`, `assets/js/account.js`, `assets/js/contact.js` | Add a live character count below the message field. Try signing up twice with the same sample email and explain the error. |
 | 5 | Details and booking | `pages/details.html`, `pages/booking.html`, `assets/js/booking.js` | Add the unit fare times passenger count beside the total. Check two passengers at EGP 250 give EGP 500. |
 | 6 | Tickets and storage | `pages/confirmation.html`, `pages/my-bookings.html`, `assets/js/tickets.js`, `assets/js/storage.js` | Show the number of this traveler's tickets beside their name. Use `myTickets().length`, then check it increases after a confirmed booking. |

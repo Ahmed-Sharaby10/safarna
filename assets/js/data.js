@@ -36,60 +36,42 @@ function dateAfter(days) {
   return date.toISOString().slice(0, 10);
 }
 
+// Ten sample departures. Each one leaves tomorrow, using Egypt's date.
 const routes = [
-  { to: "alexandria", fare: 250, hours: 3 },
-  { to: "hurghada", fare: 450, hours: 6 },
-  { to: "luxor", fare: 550, hours: 10 },
-  { to: "dahab", fare: 500, hours: 8 },
-  { to: "aswan", fare: 650, hours: 13 },
-  { to: "sharm", fare: 480, hours: 7 },
-  { to: "fayoum", fare: 180, hours: 2 },
-  { to: "siwa", fare: 600, hours: 10 },
+  { from: "cairo", to: "alexandria", time: "07:00", fare: 250, hours: 3 },
+  { from: "cairo", to: "hurghada", time: "07:00", fare: 450, hours: 6 },
+  { from: "cairo", to: "luxor", time: "07:00", fare: 550, hours: 10 },
+  { from: "cairo", to: "dahab", time: "07:00", fare: 500, hours: 8 },
+  { from: "cairo", to: "aswan", time: "07:00", fare: 650, hours: 13 },
+  { from: "cairo", to: "sharm", time: "07:00", fare: 480, hours: 7 },
+  { from: "cairo", to: "fayoum", time: "07:00", fare: 180, hours: 2 },
+  { from: "cairo", to: "siwa", time: "07:00", fare: 600, hours: 10 },
+  { from: "alexandria", to: "cairo", time: "09:00", fare: 250, hours: 3 },
+  { from: "hurghada", to: "cairo", time: "09:00", fare: 450, hours: 6 },
 ];
 
-// Each bus departure has a stable ID for its date, even when the sample calendar moves forward.
 function getTrips() {
   const trips = [];
+  const date = dateAfter(1);
 
-  // Generate departures for today and the next 14 days.
-  for (let day = 0; day <= 14; day++) {
-    const date = dateAfter(day);
-    for (const route of routes) {
-      // Each route has an outward bus and a separate return bus.
-      for (const isReturnTrip of [false, true]) {
-        let from = "cairo";
-        let to = route.to;
-        let departureTime = "T07:00";
-        let meetingPoint = "Ramses Square";
+  for (const route of routes) {
+    const start = date + "T" + route.time;
+    const end = new Date(start + "Z");
+    end.setUTCHours(end.getUTCHours() + route.hours);
 
-        if (isReturnTrip) {
-          from = route.to;
-          to = "cairo";
-          departureTime = "T09:00";
-          meetingPoint = "Central bus station";
-        }
-
-        const start = date + departureTime;
-        // Add the route's travel hours to find the arrival date and time.
-        const end = new Date(start + "Z");
-        end.setUTCHours(end.getUTCHours() + route.hours);
-        trips.push({
-          id: from + "-" + to + date,
-          from,
-          to,
-          start,
-          end: end.toISOString().slice(0, 16),
-          point: meetingPoint,
-          capacity: 32,
-          fare: route.fare,
-          photo: to,
-        });
-      }
-    }
+    trips.push({
+      id: route.from + "-" + route.to + date,
+      from: route.from,
+      to: route.to,
+      start,
+      end: end.toISOString().slice(0, 16),
+      point: route.from === "cairo" ? "Ramses Square" : "Central bus station",
+      capacity: 32,
+      fare: route.fare,
+      photo: route.to,
+    });
   }
-  return trips.sort(function (firstTrip, secondTrip) {
-    return firstTrip.start.localeCompare(secondTrip.start);
-  });
+  return trips;
 }
 
 function placesLeft(trip) {

@@ -51,7 +51,7 @@ docs/               Plan and study guides
 
 HTML provides forms and page structure. Bootstrap provides the grid, spacing and mobile menu. The shared CSS provides the colorful design and responsive layouts. Plain JavaScript connects forms, filters sample data and calculates totals.
 
-`data.js` generates sample departures for today and the next 14 days. Each date has stable trip IDs. Prices, capacities, cities and journey durations are edited directly in this file.
+`data.js` contains 10 sample bus departures scheduled for tomorrow in Egypt. Eight leave Cairo and two return to Cairo. One loop creates the trip records. Prices, capacities, cities and journey durations are edited directly in this file. The results page displays all matching trips together.
 
 `storage.js` reads and saves lists in localStorage. Profiles and bookings stay in the same browser. The active traveler and pending booking use sessionStorage. Contact us displays a local message preview. Accounts use sample names and emails, and tickets are practice reservations.
 

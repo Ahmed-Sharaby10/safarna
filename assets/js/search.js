@@ -98,7 +98,6 @@ function busRow(trip, count) {
 function showListing() {
   const matches = findTrips();
   const results = document.getElementById("results");
-  const more = document.getElementById("more");
   const count = Number(countField.value);
   const reset = document.getElementById("reset");
   reset.href = page + ".html";
@@ -107,17 +106,9 @@ function showListing() {
   if (!matches.length) {
     results.innerHTML = `<p>No departures found. Try a different city or date.</p>`;
   }
-  let shown = 0;
-  function showMore() {
-    const next = matches.slice(shown, shown + 9);
-    for (const trip of next) {
-      results.insertAdjacentHTML("beforeend", busRow(trip, count));
-    }
-    shown += next.length;
-    more.hidden = shown >= matches.length;
+  for (const trip of matches) {
+    results.insertAdjacentHTML("beforeend", busRow(trip, count));
   }
-  showMore();
-  more.onclick = showMore;
 }
 
 if (home) showHome();
