@@ -1,132 +1,146 @@
-# Understand Safarna with one booking
+# افهم مشروع سفرنا (Safarna) ببساطة 🚌
 
-Safarna helps a traveler find a bus in Egypt and save a practice ticket. The site uses HTML, CSS, Bootstrap and plain JavaScript.
+**سفرنا** موقع تجريبي (مشروع كورس) لحجز رحلات الأتوبيس داخل مصر.
+المشروع معمول بـ **HTML** و **CSS** و **Bootstrap 5** و **JavaScript** بسيطة وسهلة المذاكرة.
 
-## Your first 30 minutes
+> ⚠️ **معلومة مهمة:** مفيش سيرفر ولا داتابيز ولا دفع حقيقي. كل البيانات والحسابات والتذاكر بتتحفظ **جوه المتصفح نفسه**، والأسعار كلها بالجنيه المصري (EGP).
 
-Use Live Server or localhost. Start with these four small exercises, then follow the file guide below. Each exercise ends with a question to answer without looking at the code.
+---
 
-### 1. Recognize the page parts · 5 minutes
+## 1. إزاي تشغّل المشروع؟
 
-Open `pages/booking.html`. Search for `name="count"`, `id="total"` and `Confirm demo booking`. These are the passenger input, the displayed total and the confirm button.
+1. افتح Terminal في فولدر المشروع واكتب:
+   ```powershell
+   python -m http.server 8173 --bind 127.0.0.1
+   ```
+2. افتح في المتصفح: http://127.0.0.1:8173/ (أو شغّله بـ Live Server).
+3. استخدم **نفس المتصفح ونفس الرابط** طول التجربة عشان البيانات المحفوظة تفضل موجودة.
 
-Open `assets/css/styles.css` and search for `.action`. It controls the main button's appearance. Bootstrap's `container` class gives the page its centered layout, with custom sizes in the shared stylesheet.
+---
 
-**Check yourself** Which file would you open to change the button's color? Which file contains its words?
+## 2. الفكرة الكبيرة: 3 لغات + Bootstrap
 
-### 2. Calculate a total · 5 minutes
-
-Open `assets/js/booking.js` and read only `calculateTotal` at the top. Work out `calculateTotal(250, 2)` and `calculateTotal(250, 3)` on paper. Find `input.oninput = updateTotal` and read it as “when the passenger input changes, run updateTotal.”
-
-Try changing the passenger count on a trip's details page. Predict the total before typing.
-
-**Check yourself** Where does the function get its two numbers? What does `return` give back?
-
-### 3. Find one trip · 10 minutes
-
-Open `assets/js/data.js` and read just the first item in `routes`. Identify its origin, destination, fare and travel hours. Then open `findTrips` in `assets/js/search.js` and follow one Cairo to Alexandria search for tomorrow.
-
-In each loop, ask whether the current trip matches the chosen cities and date. `continue` moves to the next trip. `matches.push(trip)` adds a matching trip to the results.
-
-**Check yourself** Why does choosing a different date return zero results? Where would you change the EGP 250 fare?
-
-### 4. Save and reopen a ticket · 10 minutes
-
-Complete one booking for two passengers. In `booking.js`, find the call `saveBooking(trip, count)`. Follow it to `addRecord("bookings", ticket)`, then open `addRecord` in `storage.js`. Finally, open `showTicket` in `tickets.js` to see how the saved ticket is displayed again.
-
-**Check yourself** Does changing the passenger count save a ticket? What action saves it? Why is the ticket still there after refreshing?
-
-### Check your answers
-
-1. The button's color is in `styles.css`. Its words are in the HTML page.
-2. `updateTotal` takes the fare from the selected trip and the count from the input. `return` gives their product back to the caller.
-3. All ten sample trips leave tomorrow. The fare is a value in `routes` in `data.js`.
-4. Confirming the booking saves it. The count field updates the preview. Refreshing reads the saved ticket from localStorage using its reference.
-
-For your team's rehearsal, each person explains one exercise or feature to a teammate, who then repeats the explanation. Point to the input, the event, the function and the result on screen. Use the six roles in [the team guide](tutorial.md).
-
-## Read the code in this order
-
-Study one action at a time. Open the HTML page first, find the input or button, then open its JavaScript file.
-
-| Step | Read | Follow these values |
+| الجزء | وظيفته | موجود فين |
 | --- | --- | --- |
-| 1 | `contact.js` | Message field, submit event, preview text |
-| 2 | `data.js` | One route, tomorrow's departure, fare and capacity |
-| 3 | `search.js` | Search values, matching trips, result rows |
-| 4 | `account.js` | Email input, matching user, saved profile |
-| 5 | `booking.js` | Passenger count, total, available seats, saved booking |
-| 6 | `tickets.js` | Traveler's tickets, booking reference, displayed ticket |
-| 7 | `storage.js` | Saving lists, reading lists and updating navigation |
+| **HTML** | الهيكل: العناوين، الفورم، الخانات، الزراير | `index.html` و `pages/*.html` (9 صفحات) |
+| **CSS** | الشكل: الألوان، الخطوط، المسافات، شكل الموبايل | `assets/css/styles.css` |
+| **Bootstrap 5** | شبكة جاهزة (`row`, `col-md-4`) ومنيو الموبايل والأيقونات | `assets/vendor/` |
+| **JavaScript** | المخ: البحث، حساب السعر، التأكد من الكراسي، حفظ التذاكر | `assets/js/*.js` (7 فايلات) |
 
-The search for a user, trip or ticket uses a `for` loop. Each loop checks records one at a time. When it finds the requested record, `break` stops that loop. In `findTrips`, `continue` skips a departure that fails a search condition and checks the next departure.
+---
 
-`JSON.stringify` turns a list or object into text for browser storage. `JSON.parse` turns the saved text back into a list or object. `query.get("id")` reads the selected trip ID from the page URL.
+## 3. أول 30 دقيقة مذاكرة (4 تمارين سريعة)
 
-Near the end of `booking.js`, `form.onsubmit` handles the confirm button. It stops the form's usual submission, checks the latest availability and saves the ticket. The `bookingSaved` flag remembers whether this form has already saved a booking and prevents a second save.
+قبل ما تقرأ كل الكود، اعمل الـ 4 تمارين دول عشان تفهم الدنيا كلها في نص ساعة:
 
-In `tickets.js`, `filter` checks each saved booking. Returning `true` keeps that booking in the results. The conditions select this traveler's bus tickets. The following loop reads the English meeting point from older saved tickets.
+### تمرين 1: اعرف أجزاء الصفحة (5 دقايق)
+- افتح `pages/booking.html` ودوّر على: `name="count"` (خانة عدد المسافرين)، `id="total"` (الإجمالي)، وزرار `Confirm demo booking`.
+- افتح `assets/css/styles.css` ودوّر على `.action` — ده اللي بيدي الزرار الرئيسي لونه الأحمر وشكله.
 
-## Try it first
+**اسأل نفسك:** أنهي فايل بتغير منه لون الزرار؟ وأنهي فايل فيه كلام الزرار؟
 
-1. Search for Cairo to Alexandria tomorrow with two passengers.
-2. Open the EGP 250 departure. The total is EGP 500.
-3. Change the count to three. The total becomes EGP 750. Change it back to two.
-4. Choose Book now. If asked to sign in, choose Try traveler demo.
-5. Choose Confirm demo booking. Refresh the ticket, then reopen it from My bookings.
+### تمرين 2: إزاي الإجمالي بيتحسب؟ (5 دقايق)
+- افتح `assets/js/booking.js` واقرأ أول فانكشن `calculateTotal`:
+  ```js
+  function calculateTotal(pricePerPerson, passengerCount) {
+    return pricePerPerson * passengerCount;
+  }
+  ```
+- لو السعر 250 وعدد المسافرين 2 ← النتيجة `500`. لو 3 ← النتيجة `750`.
+- السطر `input.oninput = updateTotal;` معناه: **أول ما المستخدم يغير الرقم في خانة المسافرين، شغّل `updateTotal` فورًا**.
 
-Changing the passenger number updates the preview. Confirming saves a ticket and reduces available places by the booked count.
+**اسأل نفسك:** الفانكشن بتجيب الرقمين منين؟ و `return` بتعمل إيه؟
 
-## Follow the price in the code
+### تمرين 3: إزاي البحث بيلاقي الرحلة؟ (10 دقايق)
+- افتح `assets/js/data.js` وشوف أول سطر في `routes`:
+  ```js
+  { from: "cairo", to: "alexandria", time: "07:00", fare: 250, hours: 3 }
+  ```
+- بعدين افتح `findTrips` في `assets/js/search.js`:
+  - بتلف بـ `for` على كل الـ 10 رحلات.
+  - أي رحلة مش مطابقة للمدينة أو التاريخ بتتخطاها بـ `continue`.
+  - الرحلة المطابقة بتتحط في النتايج بـ `matches.push(trip)`.
 
-In `pages/booking.html`, HTML provides an input and a place for the total.
+**اسأل نفسك:** ليه لو اخترت تاريخ غير بكرة بيطلعلك 0 نتايج؟ وفين تغيّر سعر إسكندرية (250 جنيه)؟
 
-```html
-<input name="count" type="number" min="1" max="12" required />
-<output id="total"></output>
-```
+### تمرين 4: إزاي التذكرة بتتحفظ وترجع تاني؟ (10 دقايق)
+- جرّب تحجز لـ 2 مسافرين في الموقع.
+- في `booking.js`، لما تدوس تأكيد بتشتغل `saveBooking(trip, count)` وتنادي `addRecord("bookings", ticket)` اللي موجودة في `storage.js`.
+- بعدين صفحة التأكيد بتشغّل `showTicket()` في `tickets.js` وتقرا التذكرة برقم الحجز (`?ref=SF-...`).
 
-In `assets/js/booking.js`, a function multiplies the two numbers.
+**اسأل نفسك:** هل تغيير عدد المسافرين بيحفظ تذكرة؟ إيه اللي بيحفظها فعلًا؟ وليه بتفضل موجودة لما تعمل Refresh؟
 
-```js
-function calculateTotal(pricePerPerson, passengerCount) {
-  return pricePerPerson * passengerCount;
-}
-```
+### إجابات التمارين (راجع نفسك) ✅
+1. لون الزرار في `assets/css/styles.css`، وكلام الزرار في فايل الـ HTML (`pages/booking.html`).
+2. `updateTotal` بتاخد السعر من الرحلة والعدد من خانة الـ `input`، و `return` بترجع ناتج الضرب.
+3. لأن الـ 10 رحلات التجريبية كلها ميعادها **بكرة** (`dateAfter(1)`). وتغيير السعر بيكون في array اسمه `routes` في `data.js`.
+4. تغيير العدد بيحدث المعاينة بس؛ **زرار التأكيد** هو اللي بيحفظها. وبتفضل بعد الـ Refresh لأن صفحة التأكيد بتقراها من `localStorage` باستخدام رقم الحجز في الرابط.
 
-Calling `calculateTotal(250, 2)` returns `500`. The following line tells the browser to run `updateTotal` whenever the count changes.
+---
 
-```js
-input.oninput = updateTotal;
-```
+## 4. خريطة الفايلات الـ 7 (اقرأهم بالترتيب ده)
 
-That function reads the input, calculates the price, checks available seats and updates the screen. `saveBooking` creates a ticket when the traveler confirms.
+| الترتيب | الفايل في `assets/js/` | شغلانته باختصار |
+| --- | --- | --- |
+| 1 | `contact.js` | بيمنع الـ reload لما تبعت رسالة ويعرض معاينة خضرا للرسالة بس |
+| 2 | `data.js` | فيه المدن، الـ 10 رحلات بتوع بكرة، حساب الكراسي الفاضية، وتنسيق السعر والوقت |
+| 3 | `search.js` | بيملا قوايم البحث، يبدّل المدن، يفلتر الرحلات (`findTrips`)، ويرسم كروت الرئيسية وصفوف النتايج |
+| 4 | `account.js` | تسجيل حساب جديد، تسجيل الدخول بالإيميل، زرار التجربة (`Nour Ali`)، والرجوع للحجز بعد الدخول |
+| 5 | `booking.js` | بيعرض تفاصيل الرحلة، يحسب الإجمالي، يتأكد من الكراسي، يمنع الضغط مرتين (`bookingSaved`)، ويحفظ الحجز |
+| 6 | `tickets.js` | بيعرض صفحة التذكرة (`confirmation.html`) وصفحة حجوزاتي (`my-bookings.html`) مقسومة جاي وقديم |
+| 7 | `storage.js` | بيقرا ويحفظ القوايم في `localStorage`، يفتكر المسافر في `sessionStorage`، ويغيّر الهيدر بعد الدخول |
 
-## Know the files
+---
 
-| File in `assets/js/` | Job |
+## 5. رحلة حجز واحدة من الأول للآخر 🎯
+
+تخيل مسافر عايز يحجز **كرسيين** من **القاهرة لإسكندرية** بكرة (سعر الفرد 250 جنيه):
+
+1. **في الرئيسية (`index.html`):** يختار القاهرة ← إسكندرية، بكرة، 2 مسافرين ويدوس Search.
+2. **الرابط بيتغير:** يفتح `pages/trips.html?from=cairo&to=alexandria&date=...&count=2`.
+3. **في البحث (`search.js`):** `findTrips()` بتفلتر الـ 10 رحلات و `busRow()` بترسم الرحلة المطابقة.
+4. **في التفاصيل (`details.html` + `booking.js`):** الصفحة بتقرا `?id=` من الرابط، وتضرب `250 × 2 = 500`، وتعرض الكراسي الفاضية (32).
+5. **يدوس Book now:** لو مش مسجل دخول، `booking.js` بتحفظ الرحلة في `sessionStorage` باسم `pendingTrip` وتوديه `sign-in.html`.
+6. **يسجل دخول (`account.js`):** يدوس `Try traveler demo` ← `openProfile` بترجعه تاني لـ `booking.html` بنفس الرحلة ونفس العدد!
+7. **يدوس Confirm demo booking (`booking.js`):**
+   - `updateTotal()` بتتأكد تاني إن الكراسي لسه كفاية.
+   - `bookingSaved = true` بتمنع إنه يحجز مرتين لو داس بسرعة.
+   - `saveBooking()` بتعمل تذكرة برقم زي `SF-...` وتحفظها في `localStorage` عبر `addRecord("bookings", ticket)`.
+   - `location.replace(...)` بتوديه لصفحة التذكرة (عشان زرار Back ميرجعوش للفورم تاني).
+8. **في التذكرة وحجوزاتي (`tickets.js`):** بتقرا التذكرة من `localStorage` وتعرضها، والكراسي الفاضية في الرحلة دي بتنقص من 32 تبقى 30.
+
+---
+
+## 6. مصطلحات مهمة هتحتاجها في المناقشة 📖
+
+| المصطلح | معناه ببساطة |
 | --- | --- |
-| `storage.js` | Read saved lists, remember the traveler and update the navigation |
-| `data.js` | Define cities and fares, generate departures and format trip summaries |
-| `search.js` | Read search fields and display matching bus trips |
-| `account.js` | Create or open a local demo profile |
-| `booking.js` | Show departure details, update totals and confirm bookings |
-| `tickets.js` | Display the current traveler's tickets and booking history |
-| `contact.js` | Preview a message from the contact form |
+| `localStorage` | تخزين في المتصفح **بيفضل موجود** حتى لو قفلت المتصفح (للحسابات والحجوزات) |
+| `sessionStorage` | تخزين **بيتمسح لما تقفل التاب** (لليوزر اللي داخل دلوقتي و `pendingTrip`) |
+| `JSON.stringify` / `JSON.parse` | تحويل الأوبجكت أو الليستة لنص عشان تتخزن، والعكس لما نقراها |
+| `query.get("id")` | بيقرا القيم اللي في الرابط بعد علامة `?` |
+| `for` + `break` | بيلف يدور على يوزر أو رحلة أو تذكرة، وأول ما يلاقيها بيقف بـ `break` |
+| `for` + `continue` | في `findTrips`، بينط الرحلة اللي مش مطابقة ويروح للي بعدها |
+| `.filter()` | في `tickets.js`، بيصفي الحجوزات ويرجع تذاكر المسافر اللي داخل بس |
+| `event.preventDefault()` | بيمنع الفورم يعمل Refresh للصفحة عشان الجافاسكريبت تتصرف |
+| `escapeText()` / `textContent` | بيعرضوا كلام المستخدم كنص عادي عشان مفيش كود خبيث يشتغل |
+| `bookingSaved` | متغير `true/false` يمنع حفظ نفس الحجز مرتين لو ضغطت على الزرار مرتين |
 
-## Questions everyone should answer
+---
 
-| Question | Answer |
+## 7. أسئلة متوقعة في المناقشة وإجاباتها ❓
+
+| السؤال | الإجابة المختصرة |
 | --- | --- |
-| What does HTML do? | It creates the forms, links, headings and other page elements. |
-| What does CSS do? | It controls colors, sizes, spacing and layout. |
-| What does Bootstrap do? | It provides ready-made grid classes and the mobile menu. |
-| What does JavaScript do? | It responds to actions, filters trips, calculates totals and saves tickets. |
-| Where is the EGP 250 fare? | In the routes array in `data.js`. |
-| Where is the selected trip? | Its ID is passed in the URL between pages. |
-| Where do bookings stay? | In localStorage for this browser and site address. |
-| Where is the active traveler? | In sessionStorage for the current tab. |
-| What if only one seat remains and I ask for two? | Checkout displays an error and disables confirmation. |
-| What happens to older saved tickets? | `tickets.js` reads their stored trip descriptions in English. |
+| إيه دور HTML و CSS و Bootstrap و JS؟ | HTML للهيكل، CSS للشكل، Bootstrap للـ grid ومنيو الموبايل، JS للتفاعل والحسابات والتخزين. |
+| سعر الـ 250 جنيه بتاع إسكندرية موجود فين؟ | في array اسمه `routes` جوه `assets/js/data.js`. |
+| إزاي الصفحة بتعرف أنهي رحلة انت اخترتها؟ | الـ `id` بتاع الرحلة بيتبعت في الرابط (URL) من صفحة للتانية ونقراه بـ `query.get("id")`. |
+| الحجوزات بتتحفظ فين؟ والمسافر اللي داخل بيتحفظ فين؟ | الحجوزات والحسابات في `localStorage`، والمسافر اللي داخل دلوقتي في `sessionStorage`. |
+| إيه اللي يحصل لو فاضل كرسي واحد وطلبت 2؟ | `updateTotal()` بتطلع رسالة خطأ وتقفل زرار التأكيد (`button.disabled = true`). |
+| ليه التذكرة مبتختفيش لما أعمل Refresh؟ | لأن صفحة التأكيد بتقرا التذكرة المحفوظة من `localStorage` برقم الحجز (`ref`) اللي في الرابط. |
+| ليه في `tickets.js` بنشيك `Array.isArray(ticket.trip.point)`؟ | عشان لو كان فيه تذاكر قديمة متخزنة فيها نقطة التجمع بلغتين (array)، ياخد الإنجليزي بس. |
+| ليه فيه 10 رحلات بس وكلهم بكرة؟ | عشان الديمو يبقى بسيط وسهل يتشرح في الكورس؛ 8 طالعين من القاهرة و2 راجعين للقاهرة، و `getTrips()` بتولدهم لتاريخ بكرة بتوقيت مصر. |
 
-[Continue to the six-person team guide](tutorial.md).
+---
+
+👉 **الخطوة الجاية:** افتح [دليل تقسيمة التيم (6 أعضاء)](tutorial.md) عشان كل واحد يعرف دوره ومهامه في المشروع والعرض.

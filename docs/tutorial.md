@@ -1,58 +1,151 @@
-# Safarna team guide
+# دليل تيم سفرنا (تقسيمة متساوية لـ 6 أعضاء) 👨‍👩‍👧‍👦
 
-Each of the six members owns a working feature and learns how it connects to the rest of the website. Write your names beside the roles below. The tasks are exercises to complete yourselves on the existing code.
+الملف ده بيقسم المشروع **بالتساوي على 6 أشخاص**.
+الهدف: **كل عضو مسؤول عن ميزة واضحة وملفات محددة** يشرحها ويعدل فيها تعديل بسيط يثبت فهمه، وفي نفس الوقت **التيم كله فاهم المشروع كله**.
 
-## Six clear roles
+> 💡 قبل ما تبدأ، اقرأ [شرح المشروع](EXPLANATION.md) الأول، واكتبوا أساميكم في الجدول تحت.
 
-| Member | Feature | Files | Small contribution to make and explain |
-| --- | --- | --- | --- |
-| 1 | Home and design | `index.html`, `assets/css/styles.css`, Bootstrap classes | Add an FAQ about the 1 to 12 passenger limit using details and summary. Show the responsive grid and mobile menu. |
-| 2 | Data and departures | `assets/js/data.js` | Change the Alexandria fare from 250 to 300. Check the homepage, search result and total, then restore 250. Explain how one loop creates ten departures. |
-| 3 | Search and results | `pages/trips.html`, `assets/js/search.js` | Add the group total below the unit fare in `busRow`, using `price(trip.fare * count)`. Test two and three passengers. |
-| 4 | Details and booking | `pages/details.html`, `pages/booking.html`, `assets/js/booking.js` | Show the unit fare times passenger count beside the total. Explain the availability check and the `bookingSaved` flag. |
-| 5 | Accounts and contact | `pages/sign-in.html`, `pages/sign-up.html`, `pages/contact.html`, `assets/js/account.js`, `assets/js/contact.js` | Add a live character count below the message field. Show duplicate-email validation and the return to checkout after sign-in. |
-| 6 | Tickets and storage | `pages/confirmation.html`, `pages/my-bookings.html`, `assets/js/tickets.js`, `assets/js/storage.js` | Show this traveler's ticket count with `myTickets().length`. Explain `filter`, browser storage and reopening a ticket. |
+---
 
-Keep changes to the named function when members share a file. Each member shows their code change, a screenshot and the steps they used to check it.
+## 1. جدول التقسيمة المتساوية (6 أدوار)
 
-## What every member learns
+| # | الاسم | الدور | الفايلات بتاعته | حجم الشغل |
+| --- | --- | --- | --- | --- |
+| 1 | _(اكتب الاسم)_ | **الرئيسية والتصميم** | `index.html`, `assets/css/styles.css`, Bootstrap | الصفحة الرئيسية + الستايل والموبايل |
+| 2 | _(اكتب الاسم)_ | **البيانات والرحلات** | `assets/js/data.js` | ~145 سطر (المدن، الـ 10 رحلات، التنسيق) |
+| 3 | _(اكتب الاسم)_ | **البحث والنتايج** | `pages/trips.html`, `assets/js/search.js` | ~138 سطر (الفورم، الفلترة، عرض الرحلات) |
+| 4 | _(اكتب الاسم)_ | **التفاصيل والحجز** | `pages/details.html`, `pages/booking.html`, `assets/js/booking.js` | ~117 سطر (حساب السعر، الكراسي، التأكيد) |
+| 5 | _(اكتب الاسم)_ | **الحسابات وتواصل معنا** | `pages/sign-in.html`, `pages/sign-up.html`, `pages/contact.html`, `assets/js/account.js`, `assets/js/contact.js` | ~75 سطر + 3 صفحات فورم |
+| 6 | _(اكتب الاسم)_ | **التذاكر والتخزين** | `pages/confirmation.html`, `pages/my-bookings.html`, `assets/js/tickets.js`, `assets/js/storage.js` | ~141 سطر (التذاكر، حجوزاتي، التخزين، الهيدر) |
 
-Read [the booking explanation](EXPLANATION.md). Everyone should be able to trace these steps.
+```mermaid
+flowchart LR
+    M1["1: الرئيسية والتصميم"] --> M3["3: البحث والنتايج"]
+    M2["2: البيانات والرحلات"] --> M3
+    M3 --> M4["4: التفاصيل والحجز"]
+    M5["5: الحسابات وتواصل معنا"] --> M4
+    M4 --> M6["6: التذاكر والتخزين"]
+    M6 --> M2
+```
 
-1. The traveler fills the search form in HTML.
-2. Submitting opens a results page with the selections in the URL.
-3. `findTrips` loops over departures and keeps matching journeys.
-4. The details page reads the trip ID and displays its summary.
-5. `updateTotal` multiplies fare by passenger count and checks available places.
-6. If sign-in is needed, `pendingTrip` remembers the checkout selection.
-7. Confirmation saves a booking in localStorage.
-8. `tickets.js` reads the saved ticket reference and displays it.
+---
 
-## A simple demonstration
+## 2. تفاصيل دور كل عضو (يذاكر إيه + يعدّل إيه + يشرح إيه)
 
-Use the same site address and browser for the whole demonstration.
+### 👤 العضو 1: الرئيسية والتصميم (Home & Design)
+- **فايلاتك:** `index.html` و `assets/css/styles.css` و Bootstrap.
+- **لازم تفهم وتشرح:**
+  - تقسيمة الصفحة الرئيسية: الهيرو (صورة الجيزة)، فورم البحث، أشهر المسارات (`#popular`)، خطوات الحجز، والأسئلة الشائعة بـ `<details>` و `<summary>` (تفتح وتقفل من غير JS).
+  - متغيرات الألوان في `:root` (`--navy`, `--coral`, `--cream`) وازاي تغيير لون واحد يغير الموقع كله.
+  - كلاسات Bootstrap للـ Grid (`row`, `col-6 col-lg-3`, `col-md-4`) ومنيو الموبايل (`navbar-toggler`).
+  - قواعد `@media` في `styles.css` اللي بتظبط شكل الموقع على التابلت والموبايل.
+- **مهمة صغيرة تعملها بإيدك:** أضف سؤال جديد في قسم FAQ في `index.html` عن إن أقصى عدد للمسافرين في الحجز الواحد من 1 لـ 12 باستخدام `<details>` و `<summary>`.
+- **في البريزنتيشن (دقيقتين):** افتح الرئيسية، صغّر الشاشة وورّي المنيو بتاع الموبايل والكروت وهي بتتحول من 4 لـ 2 في الصف.
 
-- Member 1 opens the homepage and shows the mobile menu and responsive cards.
-- Member 2 opens `data.js` and explains one route's fare, duration and tomorrow's departure date.
-- Member 3 searches Cairo to Alexandria tomorrow for two passengers and opens the details.
-- Member 4 changes the count, explains EGP 250 times two and chooses Book now.
-- Member 5 signs in with Try traveler demo so the selected checkout reopens.
-- Member 4 confirms the booking. Member 6 refreshes the ticket, opens it from My bookings and explains browser storage.
+---
 
-Use Live Server or the localhost command in [the project plan](PLAN.md). Browser storage is associated with the site address, so use the same browser, host and port throughout the demonstration. All ten sample trips leave tomorrow in Egypt. Searching another date returns zero matching departures.
+### 👤 العضو 2: البيانات والرحلات (Data & Departures)
+- **فايلاتك:** `assets/js/data.js`.
+- **لازم تفهم وتشرح:**
+  - `cities`: أوبجكت فيه الـ 9 مدن المصرية.
+  - `routes`: array فيها الـ 10 رحلات (8 طالعين من القاهرة + 2 راجعين من إسكندرية والغردقة).
+  - `egyptNow()` و `dateAfter(1)`: ليه كل الرحلات بتطلع بتوقيت وتاريخ **بكرة في مصر**.
+  - `getTrips()`: إزاي `for` loop واحدة بتبني الـ 10 رحلات، تحسب وقت الوصول (`end`)، وتحدد نقطة التجمع (`Ramses Square` أو `Central bus station`)، وتدي كل رحلة `capacity: 32`.
+  - `placesLeft(trip)`: بتطرح الكراسي المحجوزة من 32.
+  - دوال التنسيق: `price()`, `showDate()`, `showTime()`, `seatLabel()`, `tripSummary()`, `escapeText()`.
+- **مهمة صغيرة تعملها بإيدك:** جرّب تغيّر سعر إسكندرية في `routes` من `250` لـ `300`، شوف السعر اتغير في الرئيسية والبحث والحجز، وبعدين رجّعه `250` تاني.
+- **في البريزنتيشن (دقيقتين):** افتح `data.js` واشرح سطر واحد من `routes` وإزاي `getTrips()` بتحوّله لرحلة كاملة.
 
-## Practice together
+---
 
-Spend 15 minutes on one rehearsal.
+### 👤 العضو 3: البحث والنتايج (Search & Results)
+- **فايلاتك:** `pages/trips.html` و `assets/js/search.js`.
+- **لازم تفهم وتشرح:**
+  - إزاي القوايم (`from`, `to`, `count`) بتتملا بالجافاسكريبت، والقيم الافتراضية في الرئيسية (القاهرة ← إسكندرية، بكرة).
+  - زرار التبديل `swap.onclick` اللي بيبدل المدينتين.
+  - `search.onsubmit`: بتمنع البحث لو المستخدم اختار نفس المدينة في "من" و"إلى".
+  - إزاي الفورم بيبعت الاختيارات في الرابط: `trips.html?from=cairo&to=alexandria&date=...&count=2`.
+  - `findTrips()`: بتلف على الرحلات وتستخدم `continue` لتخطي الرحلات غير المطابقة، وتجمع الباقي في `matches`.
+  - `busRow()` و `showListing()` و `showHome()`: إزاي الكود بيرسم الكروت والصفوف.
+- **مهمة صغيرة تعملها بإيدك:** في `busRow()`، أضف السعر الإجمالي للمجموعة تحت سعر الفرد باستخدام `price(trip.fare * count)` وجرّبه مع 2 و 3 مسافرين.
+- **في البريزنتيشن (دقيقتين):** اعمل بحث من القاهرة لإسكندرية بكرة لـ 2 مسافرين، وورّي الرابط فوق ونتيجة البحث.
 
-1. For six minutes, each member takes one minute to show their feature and contribution.
-2. For five minutes, work in pairs. Each minute, each person uses 30 seconds to explain a different teammate's feature. Cover all five other features.
-3. For four minutes, ask each other the questions in the booking explanation without reading the answers.
+---
 
-Everyone should know where the data comes from, how the total changes, when a booking is saved and why the ticket survives a refresh.
+### 👤 العضو 4: التفاصيل والحجز (Details & Booking)
+- **فايلاتك:** `pages/details.html` و `pages/booking.html` و `assets/js/booking.js`.
+- **لازم تفهم وتشرح:**
+  - إزاي `showReservation()` بتجيب الرحلة المطلوبة باستخدام `query.get("id")` ولوب `for` مع `break`.
+  - `calculateTotal(pricePerPerson, passengerCount)` وإزاي `input.oninput = updateTotal` بتحدث السعر لحظيًا.
+  - `updateTotal()`: بتتشيك 4 حاجات (مفيش كراسي / العدد أكبر من المتاح / العدد برا 1-12 / الرحلة فاتت) وبتقفل الزرار لو فيه خطأ.
+  - لو المسافر مش عامل Sign in وفتح `booking.html`: الكود بيحفظ الرحلة في `sessionStorage` باسم `pendingTrip` ويوديه صفحة الدخول.
+  - `form.onsubmit`: متغير `bookingSaved` يمنع الحجز مرتين، وبعدين `saveBooking()` تعمل رقم حجز `SF-...` وتحفظ التذكرة وتروح للتأكيد بـ `location.replace`.
+- **مهمة صغيرة تعملها بإيدك:** اعرض معادلة الحساب جنب الإجمالي (مثلًا `EGP 250 × 2`) وجرّب تغيّر العدد.
+- **في البريزنتيشن (دقيقتين):** افتح التفاصيل، غيّر العدد من 2 لـ 3 ورجّعه 2، اشرح `updateTotal()` و `bookingSaved`، وكمّل التأكيد.
 
-## Checking availability
+---
 
-On a fresh sample bus with 32 places, book 12, then 12. There should be 8 left. Requesting 9 should disable the booking button. Confirming the remaining 8 should show Sold out when you reopen the same departure. Every confirmed booking stays in your browser and affects the next check.
+### 👤 العضو 5: الحسابات وتواصل معنا (Accounts & Contact)
+- **فايلاتك:** `pages/sign-in.html` و `pages/sign-up.html` و `pages/contact.html` و `assets/js/account.js` و `assets/js/contact.js`.
+- **لازم تفهم وتشرح:**
+  - في `account.js`:
+    - تسجيل حساب جديد (`signup`): بيتأكد إن الإيميل مش متسجل قبل كده، ويحفظ `{ name, email }` في `localStorage` عبر `addRecord("users", person)`.
+    - تسجيل الدخول (`signin`): بيدور على الإيميل في `users` بلوب `for` + `break`.
+    - زرار `Try traveler demo`: بيدخّلك بحساب جاهز (`Nour Ali`).
+    - `openProfile(user)`: بتحفظ اليوزر في `sessionStorage`، ولو فيه `pendingTrip` بترجعه لصفحة الحجز تاني!
+  - في `contact.js`:
+    - `event.preventDefault()` بتمنع الـ reload.
+    - بتعرض معاينة الرسالة في `#preview` باستخدام `textContent` (آمن ومبيشغلش HTML).
+- **مهمة صغيرة تعملها بإيدك:** أضف عداد حروف مباشر تحت خانة الرسالة في `pages/contact.html` و `contact.js` (مثلًا `45 / 1000`).
+- **في البريزنتيشن (دقيقتين):** اعمل Sign in بزرار الديمو وورّي إنه رجّع المسافر لصفحة الحجز، وبعدين اعرض صفحة Contact us ومعاينة الرسالة.
 
-For a quicker exercise, temporarily change the bus capacity in `getTrips` to 3 before making any bookings on that departure. Book two and try requesting two more. Restore the capacity to 32 after the exercise.
+---
+
+### 👤 العضو 6: التذاكر والتخزين (Tickets & Storage)
+- **فايلاتك:** `pages/confirmation.html` و `pages/my-bookings.html` و `assets/js/tickets.js` و `assets/js/storage.js`.
+- **لازم تفهم وتشرح:**
+  - في `storage.js`:
+    - الفرق بين `localStorage` (دائم في المتصفح) و `sessionStorage` (للتاب الحالي بس).
+    - `readList(name)` و `addRecord(name, item)` واستخدام `JSON.stringify` و `JSON.parse`.
+    - إزاي الهيدر بيتغير لما يكون فيه `profile` (يشيل Sign in / Sign up ويحط My bookings / Sign out).
+    - `signOut()` و `pageshow` (عشان لو دوست Back الكراسي تتحدث).
+  - في `tickets.js`:
+    - `myTickets()`: بتستخدم `.filter()` عشان تجيب تذاكر الإيميل اللي داخل بس.
+    - `showTicket()`: بتقرا `?ref=` من الرابط وتعرض التذكرة (عشان كده التذكرة بتفضل بعد الـ Refresh).
+    - `showBookings()`: بتقسم التذاكر لـ **Upcoming** و **Past** وتعرض الأحدث الأول بـ `.reverse()`.
+- **مهمة صغيرة تعملها بإيدك:** اعرض عدد تذاكر المسافر في صفحة `my-bookings.html` باستخدام `myTickets().length`.
+- **في البريزنتيشن (دقيقتين):** اعمل Refresh لصفحة التذكرة، افتحها من My bookings، وافتح `F12 → Application → Local Storage` وورّي التذكرة المحفوظة.
+
+---
+
+## 3. سيناريو العرض المتكامل (الديمو في 12 دقيقة) 🎤
+
+اعملوا العرض على **جهاز واحد ونفس المتصفح** بالترتيب ده (دقيقتين لكل عضو):
+
+1. **العضو 1:** يفتح الرئيسية، يشرح فكرة المشروع، ويصغّر الشاشة يورّي الموبايل والـ Grid.
+2. **العضو 2:** يفتح `data.js` ويوري الـ 10 رحلات ويشرح إزاي بيتولدوا لبكرة.
+3. **العضو 3:** يبحث عن **القاهرة ← إسكندرية بكرة لـ 2 مسافرين** ويفتح التفاصيل.
+4. **العضو 4:** يغيّر العدد لـ 3 ويرجّعه 2، يشرح `calculateTotal`، ويدوس **Book now**.
+5. **العضو 5:** يدخل بـ **Try traveler demo** (يوري إنه رجع لنفس الحجز!)، ويعرض سريعة صفحة **Contact us**.
+6. **العضو 4 (30 ثانية):** يدوس **Confirm demo booking** ويشرح منع الحجز مرتين.
+7. **العضو 6:** يعمل Refresh للتذكرة، يفتحها من **My bookings**، ويورّي الـ `localStorage` في `F12` وعدد الكراسي اللي قلّ بقى 30.
+
+---
+
+## 4. بروفة سريعة للتيم (15 دقيقة) ⏱️
+
+عشان **الكل يبقى فاهم كل حاجة** مش الجزء بتاعه بس:
+
+1. **6 دقايق:** كل واحد يشرح الجزء بتاعه وتعديله في دقيقة واحدة.
+2. **5 دقايق (تبديل أدوار):** كل واحد يشرح جزء **زميله** في نص دقيقة.
+3. **4 دقايق:** اسألوا بعض الأسئلة اللي في آخر [EXPLANATION.md](EXPLANATION.md) من غير ما تبصوا على الإجابات.
+
+### تجربة سريعة لاختبار الكراسي (Sold out)
+- لو عايزين تختبروا حالة "مكتمل العدد" بسرعة: غيّروا `capacity: 32` في `data.js` مؤقتًا لـ `3` قبل الحجز.
+- احجزوا 2، وبعدين جرّبوا تطلبوا 2 تاني ← الزرار هيتقفل وتطلع رسالة خطأ.
+- احجزوا الكرسي الأخير ← هيظهر `Sold out`.
+- **متنسوش ترجعوها `32` تاني بعد التجربة!**
+
+---
+
+🎉 **بالتوفيق يا تيم!** كل واحد له دوره المتساوي، والكل فاهم الرحلة كاملة من البحث لحد التذكرة.
