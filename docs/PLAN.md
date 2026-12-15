@@ -1,5 +1,9 @@
 # Safarna | سفرنا
 
+[ابدأوا هنا بالمصري لو أنتم فريق من ٦](EXPLANATION-AR.md)
+
+New to the code? [Follow one booking in five minutes](EXPLANATION.md).
+
 Safarna is a bilingual, frontend-only course project for booking intercity bus trips and organized tours in Egypt. Travelers can compare departures, see the total in Egyptian pounds (EGP), and save a demo ticket. An admin can publish a new departure and see it appear in the same browser.
 
 ## Run and study the website
