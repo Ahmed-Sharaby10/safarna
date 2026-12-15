@@ -1,13 +1,11 @@
 const login = document.getElementById("login");
-restoreForm(login);
 
 // After signing in, go back to the checkout that requested a profile.
 function openProfile(user) {
   sessionStorage.setItem("safarnaUser", JSON.stringify(user));
   const next = sessionStorage.getItem("pendingTrip");
   sessionStorage.removeItem("pendingTrip");
-  if (user.admin) location.href = "admin.html";
-  else if (next) location.href = "booking.html?" + next;
+  if (next) location.href = "booking.html?" + next;
   else location.href = "my-bookings.html";
 }
 
@@ -21,10 +19,7 @@ login.onsubmit = function (event) {
   });
   if (page === "signup") {
     if (match) {
-      error.textContent = translate(
-        "That email is registered. Sign in below.",
-        "البريد مسجل بالفعل. سجل دخولك من الرابط بالأسفل.",
-      );
+      error.textContent = "That email is registered. Sign in below.";
       return;
     }
     const person = { name: login.elements.traveler.value.trim(), email };
@@ -33,17 +28,11 @@ login.onsubmit = function (event) {
   } else if (match) {
     openProfile(match);
   } else {
-    error.textContent = translate(
-      "No profile found here. Sign up or try the traveler demo.",
-      "البريد غير مسجل هنا. أنشئ حسابًا أو جرّب حساب مسافر.",
-    );
+    error.textContent = "No profile found here. Sign up or try the traveler demo.";
   }
 };
 
 if (page === "signin") {
-  document.getElementById("adminDemo").onclick = function () {
-    openProfile({ admin: true });
-  };
   document.getElementById("guest").onclick = function () {
     openProfile({ name: "Nour Ali", email: "demo@travel.example", demo: true });
   };

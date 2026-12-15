@@ -1,29 +1,27 @@
-# Safarna in five minutes
+# Understand Safarna with one booking
 
-[شرح بالمصري ومهمة لكل واحد في الفريق](EXPLANATION-AR.md)
+Safarna helps a traveler find a bus in Egypt and save a practice ticket. The site uses HTML, CSS, Bootstrap and plain JavaScript.
 
-Safarna lets you choose a bus or tour in Egypt, check the price and save a practice ticket in your browser.
+## Try it first
 
-## Try one booking
+1. Search for Cairo to Alexandria tomorrow with two passengers.
+2. Open the EGP 250 departure. The total is EGP 500.
+3. Change the count to three. The total becomes EGP 750. Change it back to two.
+4. Choose Book now. If asked to sign in, choose Try traveler demo.
+5. Choose Confirm demo booking. Refresh the ticket, then reopen it from My bookings.
 
-1. On the homepage, choose **Cairo → Alexandria**, tomorrow and **2 passengers**. Click **Search trips**.
-2. Find the **EGP 250** bus and click **View details**. The total is **EGP 500**.
-3. Change the passenger count to **3**. The total becomes **EGP 750**. Change it back to **2**.
-4. Click **Book now**. If asked to sign in, choose **Try traveler demo**.
-5. Click **Confirm demo booking**. Refresh the ticket, then open **My bookings** to find it again.
+Changing the passenger number updates the preview. Confirming saves a ticket and reduces available places by the booked count.
 
-## How did the price change?
+## Follow the price in the code
 
-**HTML gives you a place to type.** Find these two lines in [booking.html](../pages/booking.html).
+In `pages/booking.html`, HTML provides an input and a place for the total.
 
 ```html
 <input name="count" type="number" min="1" max="12" required />
 <output id="total"></output>
 ```
 
-The first line lets you enter a number from 1 to 12. The second gives JavaScript a place to display the answer.
-
-**JavaScript does the math.** This is the first function in [booking.js](../assets/js/booking.js).
+In `assets/js/booking.js`, a function multiplies the two numbers.
 
 ```js
 function calculateTotal(pricePerPerson, passengerCount) {
@@ -31,49 +29,39 @@ function calculateTotal(pricePerPerson, passengerCount) {
 }
 ```
 
-| Code | Meaning in this booking |
-| --- | --- |
-| `pricePerPerson` | One ticket costs EGP 250. |
-| `passengerCount` | Two people are traveling. |
-| `*` | Multiply 250 by 2. |
-| `return` | Give the answer, 500, back to the code that asked for it. |
-
-**How does JavaScript know when to do the math?** Search for this line in the same file.
+Calling `calculateTotal(250, 2)` returns `500`. The following line tells the browser to run `updateTotal` whenever the count changes.
 
 ```js
 input.oninput = updateTotal;
 ```
 
-Read it aloud as “Whenever the passenger count changes, run `updateTotal`.” That function reads the new number, calls `calculateTotal` and displays the price. It also checks how many seats are left.
+That function reads the input, calculates the price, checks available seats and updates the screen. `saveBooking` creates a ticket when the traveler confirms.
 
-**When do the seats get reserved?** Only when you confirm. If a bus has 32 free seats, typing 2 changes the price. Confirming the booking leaves 30 free seats.
+## Know the files
 
-## Where is the rest of the code?
-
-| Question | Where to look |
+| File in `assets/js/` | Job |
 | --- | --- |
-| Where is the search form? | [index.html](../index.html) contains the fields and search button. |
-| What makes the button red? | In [styles.css](../assets/css/styles.css), `.action` uses the color called `--coral`. |
-| How do four route cards become two per row on a phone? | Bootstrap divides a row into 12 parts. In [search.js](../assets/js/search.js), `col-6` uses 6 parts per card. On large screens, `col-lg-3` uses 3. |
-| Where does EGP 250 come from? | In [data.js](../assets/js/data.js), search for `fare: 250`. |
-| How does search work? | In [search.js](../assets/js/search.js), `findTrips()` checks each departure and keeps the ones that match. |
-| How does Arabic work? | [language.js](../assets/js/language.js) reads Arabic labels from `data-ar` and sets the page direction to right-to-left. |
-| How does the admin add a trip? | [admin.js](../assets/js/admin.js) checks the form and saves the departure. The next search includes it. |
+| `storage.js` | Read saved lists, remember the traveler and update the navigation |
+| `data.js` | Define cities and fares, generate departures and format trip summaries |
+| `search.js` | Read search fields and display matching bus trips |
+| `account.js` | Create or open a local demo profile |
+| `booking.js` | Show departure details, update totals and confirm bookings |
+| `tickets.js` | Display the current traveler's tickets and booking history |
+| `contact.js` | Preview a message from the contact form |
 
-## Questions you might get in class
+## Questions everyone should answer
 
-**Why does my ticket survive a refresh?** [storage.js](../assets/js/storage.js) saves bookings in `localStorage`. The same browser can read them again when you reopen the site at the same address.
+| Question | Answer |
+| --- | --- |
+| What does HTML do? | It creates the forms, links, headings and other page elements. |
+| What does CSS do? | It controls colors, sizes, spacing and layout. |
+| What does Bootstrap do? | It provides ready-made grid classes and the mobile menu. |
+| What does JavaScript do? | It responds to actions, filters trips, calculates totals and saves tickets. |
+| Where is the EGP 250 fare? | In the routes array in `data.js`. |
+| Where is the selected trip? | Its ID is passed in the URL between pages. |
+| Where do bookings stay? | In localStorage for this browser and site address. |
+| Where is the active traveler? | In sessionStorage for the current tab. |
+| What if only one seat remains and I ask for two? | Checkout displays an error and disables confirmation. |
+| What happens to older saved tickets? | `tickets.js` reads their stored trip descriptions in English. |
 
-**Why do I need to sign in again after closing the tab?** [account.js](../assets/js/account.js) keeps the active profile in `sessionStorage`. That lasts for the current tab.
-
-**What if I ask for three seats and only two are left?** The page asks me to lower the passenger count and disables the booking button.
-
-**Can I buy a real ticket?** This is a frontend course demo. It saves sample bookings on this device. A live service would need a server to share availability and manage real accounts.
-
-## A short explanation to say in class
-
-“I built Safarna to practice booking a trip in Egypt. HTML creates the form, CSS styles it, and Bootstrap helps it fit different screens. When I change the passenger count, JavaScript updates the price. When I confirm, it saves a demo ticket in my browser.”
-
-**بالمصري**
-
-«سفرنا موقع تجريبي لحجز رحلات في مصر. استخدمت HTML عشان أعمل الفورم، وCSS عشان أظبط شكله، وBootstrap عشان يشتغل كويس على الموبايل والكمبيوتر. لو التذكرة بـ٢٥٠ جنيه واخترت مسافرين، JavaScript بتحسب الإجمالي وبتعرض ٥٠٠ جنيه. لما بأكد الحجز، التذكرة بتتحفظ في المتصفح.»
+[Continue to the six-person team guide](tutorial.md).

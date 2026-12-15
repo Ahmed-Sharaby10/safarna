@@ -3,20 +3,16 @@ const from = document.getElementById("from");
 const to = document.getElementById("to");
 const dateField = document.getElementById("date");
 const countField = document.getElementById("count");
-const busMode = document.getElementById("busMode");
-const tourMode = document.getElementById("tourMode");
 const swap = document.getElementById("swap");
 const home = page === "home";
 const trips = getTrips();
 
-from.add(new Option(translate("All cities", "كل المدن"), ""));
-to.add(new Option(translate("All destinations", "كل الوجهات"), ""));
+from.add(new Option("All cities", ""));
+to.add(new Option("All destinations", ""));
 cityOptions(from);
 cityOptions(to);
 for (let i = 1; i <= 12; i++) {
-  let text = i.toLocaleString(locale) + translate(" passengers", i <= 10 ? " مسافرين" : " مسافرًا");
-  if (i === 1) text = translate("1 passenger", "مسافر واحد");
-  if (i === 2) text = translate("2 passengers", "مسافران");
+  const text = i === 1 ? "1 passenger" : i + " passengers";
   countField.add(new Option(text, i));
 }
 
@@ -26,28 +22,11 @@ dateField.min = dateAfter(0);
 dateField.value = home ? dateAfter(1) : query.get("date") || "";
 countField.value = query.get("count") || "1";
 if (!countField.value) countField.value = "1";
-restoreForm(search);
-
-function setMode(tours) {
-  search.action = pagesFolder + (tours ? "tours.html" : "trips.html");
-  busMode.setAttribute("aria-pressed", !tours);
-  tourMode.setAttribute("aria-pressed", tours);
-  document.getElementById("origin").hidden = tours;
-  swap.hidden = tours;
-  from.disabled = tours;
-  document.getElementById("toLabel").textContent = tours
-    ? translate("Destination", "الوجهة")
-    : translate("To", "إلى");
-  document.querySelector("#find span").textContent = tours
-    ? translate("Explore tours", "استكشف الجولات")
-    : translate("Search trips", "ابحث عن رحلة");
-  search.querySelector(".error").textContent = "";
-}
 
 function updateDate() {
   document.getElementById("dateText").textContent = dateField.value
     ? showDate(dateField.value)
-    : translate("Any date", "أي تاريخ");
+    : "Any date";
 }
 dateField.onchange = updateDate;
 // Let keyboard users open the same calendar as pointer users.
@@ -59,25 +38,6 @@ dateField.onkeydown = function (event) {
 };
 updateDate();
 
-const savedTour = home && savedForm?.mode === "tours";
-setMode(page === "tours" || savedTour);
-busMode.onclick = function () {
-  if (!home) {
-    if (page !== "trips") location.href = "trips.html";
-    return;
-  }
-  if (!from.disabled) return;
-  setMode(false);
-  if (!to.value) to.value = "alexandria";
-};
-tourMode.onclick = function () {
-  if (!home) {
-    if (page !== "tours") location.href = "tours.html";
-    return;
-  }
-  if (!from.disabled) to.value = "";
-  setMode(true);
-};
 swap.onclick = function () {
   const first = from.value;
   from.value = to.value;
@@ -86,27 +46,12 @@ swap.onclick = function () {
 };
 
 search.onsubmit = function (event) {
-  if (!from.disabled && from.value && from.value === to.value) {
+  if (from.value && from.value === to.value) {
     event.preventDefault();
-    search.querySelector(".error").textContent = translate(
-      "Choose two different cities.",
-      "اختار مدينتين مختلفتين.",
-    );
+    search.querySelector(".error").textContent = "Choose two different cities.";
     to.focus();
   }
 };
-
-function tourCard(trip, count) {
-  const seats = placesLeft(trip);
-  return `<article class="col-md-6 col-lg-4">
-   <a class="tour" href="${pagesFolder}details.html?id=${trip.id}&count=${count}">
-    <img src="${siteRoot}assets/images/${trip.photo}.webp" alt="" loading="lazy">
-    <h3>${tripTitle(trip)}</h3>
-    <p>${city(trip.from)} · ${showDate(trip.start)} · ${duration(trip)}</p>
-    <strong>${price(trip.fare)}</strong> ${translate("per person", "للفرد")}
-    ${seats < count ? " · " + seatLabel(seats) : ""}
-   </a></article>`;
-}
 
 function showHome() {
   const popular = document.getElementById("popular");
@@ -116,27 +61,23 @@ function showHome() {
       <img src="assets/images/${route.to}.webp" alt="">
       <div>
         <h3>${city("cairo")} <i class="bi bi-arrow-right"></i> ${city(route.to)}</h3>
-        <span>${translate("From", "من")} <b>${price(route.fare)}</b></span>
+        <span>From <b>${price(route.fare)}</b></span>
       </div>
       </a></div>`;
-  }
-  for (const trip of trips) {
-    if (trip.type === "tour" && trip.start.startsWith(dateAfter(1)) && trip.id.startsWith("tour-")) {
-      document.getElementById("featured").innerHTML += tourCard(trip, 1);
-    }
   }
 }
 
 function findTrips() {
   const matches = [];
+  const origin = query.get("from");
+  const destination = query.get("to");
+  const date = query.get("date");
   const now = egyptNow();
   for (const trip of trips) {
     if (trip.start <= now) continue;
-    if (page === "tours" && trip.type !== "tour") continue;
-    if (page === "trips" && trip.type !== "bus") continue;
-    if (page === "trips" && query.get("from") && trip.from !== query.get("from")) continue;
-    if (query.get("to") && trip.to !== query.get("to")) continue;
-    if (query.get("date") && !trip.start.startsWith(query.get("date"))) continue;
+    if (origin && trip.from !== origin) continue;
+    if (destination && trip.to !== destination) continue;
+    if (date && !trip.start.startsWith(date)) continue;
     matches.push(trip);
   }
   return matches;
@@ -147,10 +88,10 @@ function busRow(trip, count) {
   const seats = seatLabel(left);
   const arrival = trip.start.slice(0, 10) === trip.end.slice(0, 10) ? "" : showDate(trip.end);
   return `<article class="listing">
-  <div><h3>${tripTitle(trip)}</h3>${escapeText(localText(trip.point))}</div>
+  <div><h3>${tripTitle(trip)}</h3>${trip.point}</div>
   <div><b>${showDate(trip.start)}</b><br>${showTime(trip.start)} <i class="bi bi-arrow-right"></i> ${showTime(trip.end)} ${arrival}</div>
-  <div><b>${price(trip.fare)}</b> ${translate("per person", "للفرد")}<br>${seats}</div>
-  <a class="outline" href="details.html?id=${trip.id}&count=${count}">${translate("View details", "التفاصيل")}</a>
+  <div><b>${price(trip.fare)}</b> per person<br>${seats}</div>
+  <a class="outline" href="details.html?id=${trip.id}&count=${count}">View details</a>
   </article>`;
 }
 
@@ -158,23 +99,19 @@ function showListing() {
   const matches = findTrips();
   const results = document.getElementById("results");
   const more = document.getElementById("more");
-  const count = Number(query.get("count")) || 1;
+  const count = Number(countField.value);
   const reset = document.getElementById("reset");
   reset.href = page + ".html";
-  document.getElementById("resultTitle").textContent = translate(
-    matches.length + (matches.length === 1 ? " result" : " results"),
-    "النتائج (" + matches.length.toLocaleString(locale) + ")",
-  );
-  if (page === "tours") results.className = "row g-4";
+  const label = matches.length === 1 ? " result" : " results";
+  document.getElementById("resultTitle").textContent = matches.length + label;
   if (!matches.length) {
-    results.innerHTML = `<p>${translate("No departures found. Try a different city or date.", "مفيش رحلات مطابقة. جرّب مدينة أو تاريخ تاني.")}</p>`;
+    results.innerHTML = `<p>No departures found. Try a different city or date.</p>`;
   }
   let shown = 0;
   function showMore() {
     const next = matches.slice(shown, shown + 9);
     for (const trip of next) {
-      const html = page === "tours" ? tourCard(trip, count) : busRow(trip, count);
-      results.insertAdjacentHTML("beforeend", html);
+      results.insertAdjacentHTML("beforeend", busRow(trip, count));
     }
     shown += next.length;
     more.hidden = shown >= matches.length;

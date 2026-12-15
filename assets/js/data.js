@@ -1,21 +1,20 @@
+// The URL carries the selected route, date and passenger count between pages.
+const query = new URLSearchParams(location.search);
+
 const cities = {
-  cairo: ["Cairo", "القاهرة"],
-  alexandria: ["Alexandria", "الإسكندرية"],
-  hurghada: ["Hurghada", "الغردقة"],
-  luxor: ["Luxor", "الأقصر"],
-  dahab: ["Dahab", "دهب"],
-  aswan: ["Aswan", "أسوان"],
-  fayoum: ["Fayoum", "الفيوم"],
-  sharm: ["Sharm El Sheikh", "شرم الشيخ"],
-  siwa: ["Siwa", "سيوة"],
+  cairo: "Cairo",
+  alexandria: "Alexandria",
+  hurghada: "Hurghada",
+  luxor: "Luxor",
+  dahab: "Dahab",
+  aswan: "Aswan",
+  fayoum: "Fayoum",
+  sharm: "Sharm El Sheikh",
+  siwa: "Siwa",
 };
 
-function localText(pair) {
-  return translate(pair[0], pair[1]);
-}
-
 function city(id) {
-  return localText(cities[id]);
+  return cities[id];
 }
 
 function cityOptions(select) {
@@ -46,50 +45,8 @@ const routes = [
   { to: "siwa", fare: 600, hours: 10 },
 ];
 
-const tourPlans = [
-  {
-    to: "fayoum",
-    fare: 950,
-    days: 1,
-    title: ["Fayoum day trip", "يوم في الفيوم"],
-    itinerary: [
-      "Explore Tunis Village, then visit the lakes and dunes of Wadi El Rayan.",
-      "زيارة قرية تونس ثم بحيرات وكثبان وادي الريان.",
-    ],
-    includes: ["Round-trip bus, guide and lunch", "الذهاب والعودة ومرشد وغداء"],
-  },
-  {
-    to: "dahab",
-    fare: 3200,
-    days: 3,
-    title: ["A weekend in Dahab", "عطلة في دهب"],
-    itinerary: [
-      "Walk the promenade on arrival, snorkel at the Blue Hole on day two and visit the lagoon before returning.",
-      "جولة في الممشى ثم الغطس السطحي في البلو هول في اليوم الثاني وزيارة اللاجونا قبل العودة.",
-    ],
-    includes: [
-      "Bus, two nights, breakfast and snorkeling gear",
-      "أتوبيس وليلتان وإفطار ومعدات الغطس السطحي",
-    ],
-  },
-  {
-    to: "aswan",
-    fare: 4200,
-    days: 4,
-    title: ["Aswan by felucca", "أسوان بالفلوكة"],
-    itinerary: [
-      "Visit Philae Temple, sail around Elephantine Island and explore a Nubian village.",
-      "زيارة معبد فيلة وجولة حول جزيرة إلفنتين وزيارة قرية نوبية.",
-    ],
-    includes: [
-      "Bus, three nights, breakfast, guide and felucca ride",
-      "أتوبيس وثلاث ليالٍ وإفطار ومرشد وجولة فلوكة",
-    ],
-  },
-];
-
-// Each service has a stable ID for its date, even when the sample calendar moves forward.
-function sampleTrips() {
+// Each bus departure has a stable ID for its date, even when the sample calendar moves forward.
+function getTrips() {
   const trips = [];
   for (let day = 0; day <= 14; day++) {
     const date = dateAfter(day);
@@ -102,36 +59,18 @@ function sampleTrips() {
         end.setUTCHours(end.getUTCHours() + route.hours);
         trips.push({
           id: from + "-" + to + date,
-          type: "bus",
           from,
           to,
           start,
           end: end.toISOString().slice(0, 16),
-          point: reverse ? ["Central bus station", "الموقف الرئيسي"] : ["Ramses Square", "ميدان رمسيس"],
+          point: reverse ? "Central bus station" : "Ramses Square",
           capacity: 32,
           fare: route.fare,
           photo: to,
         });
       }
     }
-    for (const tour of tourPlans) {
-      trips.push({
-        ...tour,
-        id: "tour-" + tour.to + date,
-        type: "tour",
-        from: "cairo",
-        photo: tour.to,
-        start: date + "T06:30",
-        point: ["Tahrir Square", "ميدان التحرير"],
-        capacity: 16,
-      });
-    }
   }
-  return trips;
-}
-
-function getTrips() {
-  const trips = sampleTrips().concat(readList("departures"));
   return trips.sort(function (a, b) {
     return a.start.localeCompare(b.start);
   });
@@ -146,22 +85,51 @@ function placesLeft(trip) {
 }
 
 function tripTitle(trip) {
-  if (trip.type === "tour") return escapeText(localText(trip.title));
   return city(trip.from) + ' <i class="bi bi-arrow-right"></i> ' + city(trip.to);
 }
 
-function duration(trip) {
-  if (trip.days === 1) return translate("1 day", "يوم واحد");
-  if (trip.days === 2) return translate("2 days", "يومان");
-  return trip.days.toLocaleString(locale) + translate(" days", trip.days <= 10 ? " أيام" : " يومًا");
+function seatLabel(places) {
+  if (places === 0) return "Sold out";
+  if (places === 1) return "1 seat left";
+  return places + " seats left";
 }
 
-function seatLabel(places) {
-  if (places === 0) return translate("Sold out", "مكتمل العدد");
-  if (places === 1) return translate("1 seat left", "مقعد واحد متاح");
-  if (places === 2) return translate("2 seats left", "مقعدان متاحان");
-  return (
-    places.toLocaleString(locale) +
-    translate(" seats left", places <= 10 ? " مقاعد متاحة" : " مقعدًا متاحًا")
-  );
+// Show the same prices and Egypt departure times on every device.
+function price(amount) {
+  return "EGP " + amount.toLocaleString("en-GB");
+}
+
+function showDate(value) {
+  return new Date(value.slice(0, 10) + "T12:00").toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function showTime(value) {
+  return new Date(value + "Z").toLocaleTimeString("en-GB", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "UTC",
+  });
+}
+
+// Display names and saved ticket details as plain text inside a summary.
+function escapeText(value) {
+  const element = document.createElement("span");
+  element.textContent = value;
+  return element.innerHTML;
+}
+
+function line(label, value) {
+  return `<div class="line"><span>${label}</span><b>${value}</b></div>`;
+}
+
+function tripSummary(trip) {
+  let html = line("Departure", showDate(trip.start) + " · " + showTime(trip.start));
+  html += line("Meeting point", city(trip.from) + " · " + escapeText(trip.point));
+  html += line("Arrival", showDate(trip.end) + " ? " + showTime(trip.end));
+  return html + line("Per person", price(trip.fare));
 }

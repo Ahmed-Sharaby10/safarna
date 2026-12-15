@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-ar="رحلات وجولات في مصر | سفرنا">Bus trips & tours in Egypt | Safarna</title>
-    <link rel="stylesheet" href="assets/vendor/bootstrap.min.css" id="bootstrap" />
+    <title>Bus trips in Egypt | Safarna</title>
+    <link rel="stylesheet" href="assets/vendor/bootstrap.min.css" />
     <link rel="stylesheet" href="assets/vendor/bootstrap-icons.css" />
     <link rel="stylesheet" href="assets/css/styles.css" />
     <link rel="icon" href="assets/images/mark.svg" />
@@ -14,12 +14,8 @@
       <nav class="container">
         <a class="brand" href="index.html">
           <img src="assets/images/mark.svg" width="39" height="43" alt="" />
-          <span data-ar="سفرنا">Safarna</span>
+          Safarna
         </a>
-        <button type="button" id="language">
-          <i class="bi bi-globe2"></i>
-          <span lang="ar" data-ar="English">العربية</span>
-        </button>
         <button
           class="navbar-toggler"
           type="button"
@@ -27,20 +23,20 @@
           data-bs-target="#menu"
           aria-controls="menu"
           aria-expanded="false"
-          aria-label="Menu / القائمة"
+          aria-label="Menu"
         >
           <i class="bi bi-list"></i>
         </button>
         <div class="collapse navbar-collapse" id="menu">
           <div class="navbar-nav">
-            <a href="index.html" data-ar="الرئيسية">Home</a>
-            <a href="pages/trips.html" data-ar="رحلات الأتوبيس">Bus trips</a>
-            <a href="pages/tours.html" data-ar="الجولات">Tours</a>
-            <a href="pages/contact.html" data-ar="تواصل معنا">Contact us</a>
+            <a href="index.html">Home</a>
+            <a href="pages/trips.html">Bus trips</a>
+
+            <a href="pages/contact.html">Contact us</a>
           </div>
           <div id="account">
-            <a href="pages/sign-in.html" data-ar="دخول">Sign in</a>
-            <a class="action" href="pages/sign-up.html" data-ar="حساب جديد">Sign up</a>
+            <a href="pages/sign-in.html">Sign in</a>
+            <a class="action" href="pages/sign-up.html">Sign up</a>
           </div>
         </div>
       </nav>
@@ -49,115 +45,92 @@
       <section class="hero">
         <div class="container">
           <h1>
-            <span data-ar="رايح">Where to</span>
-            <span class="sweep" data-ar="فين؟">next?</span>
+            Where to
+            <span class="sweep">next?</span>
           </h1>
-          <p data-ar="احجز رحلات الأتوبيس والجولات في كل أنحاء مصر.">
-            Book bus trips and tours across Egypt.
+          <p>
+            Book bus trips across Egypt.
           </p>
         </div>
       </section>
       <div class="container">
         <form class="finder" id="search" action="pages/trips.html">
-          <div class="modes">
-            <button type="button" id="busMode" aria-pressed="true">
-              <i class="bi bi-bus-front"></i>
-              <span data-ar="رحلات الأتوبيس">Bus trips</span>
-            </button>
-            <button type="button" id="tourMode" aria-pressed="false">
-              <i class="bi bi-compass"></i>
-              <span data-ar="الجولات">Tours</span>
-            </button>
-          </div>
           <div class="fields">
             <div class="cities">
-              <label id="origin">
+              <label>
                 <i class="bi bi-geo-alt"></i>
-                <span data-ar="من">From</span>
+                <span>From</span>
                 <select name="from" id="from"></select>
               </label>
-              <button type="button" id="swap" aria-label="Swap cities / تبديل المدن">
+              <button type="button" id="swap" aria-label="Swap cities">
                 <i class="bi bi-arrow-left-right"></i>
               </button>
               <label>
                 <i class="bi bi-geo-alt-fill"></i>
-                <span id="toLabel" data-ar="إلى">To</span>
+                <span>To</span>
                 <select name="to" id="to"></select>
               </label>
             </div>
             <div class="date-input">
               <i class="bi bi-calendar4-week"></i>
-              <label for="date" data-ar="تاريخ المغادرة">Departure</label>
+              <label for="date">Departure</label>
               <strong id="dateText"></strong>
               <input type="date" id="date" name="date" aria-describedby="dateText" />
             </div>
             <label>
               <i class="bi bi-people"></i>
-              <span data-ar="المسافرون">Passengers</span>
+              <span>Passengers</span>
               <select name="count" id="count"></select>
             </label>
             <button class="action" id="find">
               <i class="bi bi-search"></i>
-              <span data-ar="ابحث عن رحلة">Search trips</span>
+              <span>Search trips</span>
             </button>
           </div>
           <p role="alert" class="error"></p>
         </form>
         <section>
           <div class="section-heading">
-            <h2 data-ar="أشهر المسارات">Popular routes</h2>
+            <h2>Popular routes</h2>
             <a href="pages/trips.html">
-              <span data-ar="كل الرحلات">View all trips</span>
+              <span>View all trips</span>
               <i class="bi bi-arrow-right"></i>
             </a>
           </div>
           <div class="row g-3 g-lg-4" id="popular"></div>
         </section>
-        <section>
-          <div class="section-heading">
-            <h2 data-ar="جولات مميزة">Featured tours</h2>
-            <a href="pages/tours.html">
-              <span data-ar="كل الجولات">View all tours</span>
-              <i class="bi bi-arrow-right"></i>
-            </a>
-          </div>
-          <div class="row g-4" id="featured"></div>
-        </section>
       </div>
       <section class="guide">
         <div class="container">
-          <h2 data-ar="إزاي تحجز؟">How to book</h2>
+          <h2>How to book</h2>
           <ol class="row gy-3 mt-2">
-            <li class="col-md-4" data-ar="حدد وجهتك وتاريخ السفر وعدد المسافرين.">
+            <li class="col-md-4">
               Choose your route, date and passengers.
             </li>
-            <li class="col-md-4" data-ar="قارن الأسعار والمواعيد ونقاط التجمع.">
+            <li class="col-md-4">
               Compare fares, times and meeting points.
             </li>
-            <li class="col-md-4" data-ar="سجل دخولك وأكد الحجز لعرض تذكرتك.">
+            <li class="col-md-4">
               Sign in and confirm to get your ticket.
             </li>
           </ol>
         </div>
       </section>
       <section class="container" id="faq">
-        <h2 data-ar="الأسئلة الشائعة">Frequently asked questions</h2>
+        <h2>Frequently asked questions</h2>
         <details>
-          <summary data-ar="إيه الفرق بين الرحلة والجولة؟">What’s included in a tour?</summary>
-          <p data-ar="الجولة تشمل الانتقالات والأنشطة المذكورة في التفاصيل. تذكرة الأتوبيس للذهاب فقط.">
-            Tours include transport and the activities listed in the itinerary. Bus fares cover a one-way
-            journey.
-          </p>
+          <summary>Is the bus fare one-way?</summary>
+          <p>Each fare covers a one-way journey. Search separately for your return trip.</p>
         </details>
         <details>
-          <summary data-ar="هل الحجز حقيقي؟">Can I travel with this ticket?</summary>
-          <p data-ar="دي تجربة تعليمية. التذاكر والأسعار للتجربة فقط ومفيش دفع.">
+          <summary>Can I travel with this ticket?</summary>
+          <p>
             Safarna is a course demo. Tickets and fares are for practice only. No payment is collected.
           </p>
         </details>
         <details>
-          <summary data-ar="ألاقي تذكرتي فين؟">Where is my ticket saved?</summary>
-          <p data-ar="سجل دخولك بنفس البريد التجريبي في نفس المتصفح وافتح حجوزاتي.">
+          <summary>Where is my ticket saved?</summary>
+          <p>
             Sign in with your demo email in the same browser and open My bookings.
           </p>
         </details>
@@ -167,17 +140,16 @@
       <div class="container d-flex flex-wrap align-items-center gap-3">
         <a class="brand" href="index.html">
           <img src="assets/images/mark.svg" width="30" height="34" alt="" />
-          <span data-ar="سفرنا">Safarna</span>
+          Safarna
         </a>
-        <span class="me-auto" data-ar="مشروع تعليمي بأسعار وحجوزات تجريبية">
+        <span class="me-auto">
           Course demo · Sample fares and bookings
         </span>
-        <a href="index.html#faq" data-ar="الأسئلة الشائعة">FAQs</a>
-        <a href="pages/contact.html" data-ar="تواصل معنا">Contact us</a>
+        <a href="index.html#faq">FAQs</a>
+        <a href="pages/contact.html">Contact us</a>
       </div>
     </footer>
     <script src="assets/vendor/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/language.js"></script>
     <script src="assets/js/storage.js"></script>
     <script src="assets/js/data.js"></script>
     <script src="assets/js/search.js"></script>

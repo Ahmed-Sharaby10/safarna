@@ -1,6 +1,6 @@
 ---
 name: Safarna
-description: A bilingual bus and tour booking demo for Egypt.
+description: An English bus booking demo for Egypt.
 colors:
   coral: "#cc2140"
   navy: "#14213d"
@@ -12,7 +12,6 @@ colors:
   red: "#e6324c"
   sweep: "#ffd166"
   focus: "#0968be"
-  blush: "#ffedf0"
   coral-hover: "#ad1731"
 typography:
   display:
@@ -44,11 +43,6 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
-  arabic:
-    fontFamily: "Cairo, DM Sans, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.65
   label:
     fontFamily: "DM Sans, sans-serif"
     fontSize: "13px"
@@ -63,7 +57,6 @@ rounded:
   listing: "16px"
   panel: "18px"
   finder: "22px"
-  mode: "30px"
 spacing:
   row: "12px"
   fields: "14px"
@@ -85,11 +78,6 @@ components:
   navigation:
     backgroundColor: "{colors.white}"
     textColor: "{colors.navy}"
-  mode-selected:
-    backgroundColor: "{colors.blush}"
-    textColor: "{colors.coral}"
-    rounded: "{rounded.mode}"
-    padding: "10px 18px"
   input:
     backgroundColor: "{colors.white}"
     textColor: "{colors.navy}"
@@ -117,7 +105,7 @@ components:
 
 The Giza panorama fills the top of the page. A yellow curve underlines the last word of the question. The white search form overlaps the lower edge of the photograph.
 
-On results and booking pages, navy text on white keeps the journey, time and price easy to compare. Coral marks the next action in both languages.
+On results and booking pages, navy text on white keeps the journey, time and price easy to compare. Coral marks the next action.
 
 **Key Characteristics**
 
@@ -135,7 +123,7 @@ Coral highlights actions and city markers. Filled buttons darken on hover.
 
 ### Secondary
 
-Red underlines the current page. Blush marks the selected search mode. Yellow accents the question, mint highlights selected text and blue shows keyboard focus.
+Red underlines the current page. Yellow accents the question, mint highlights selected text and blue shows keyboard focus.
 
 ### Neutral
 
@@ -143,7 +131,7 @@ Navy carries the main text, slate labels the fields and cool gray divides rows. 
 
 ## Typography
 
-DM Sans covers English. Cairo gives Arabic a taller line height. Both fall back to sans-serif.
+DM Sans is the shared font, with a sans-serif fallback.
 
 - The home question is the largest type. At phone widths it scales between 35px and 54px.
 - Page and section headings share a weight of 800. Listing titles use the same weight at a smaller size.
@@ -165,11 +153,11 @@ The white form has the roundest panel corners. Smaller curves distinguish fields
 
 ## Components
 
-- **Navigation** keeps the language switch visible when the menu closes. The current link has a 3px underline.
-- **Search** shows the selected travel mode in coral on blush. Hovering previews that style. The arrows turn half a circle when the cities change places.
+- **Navigation** collapses into a menu on phones. The current link has a 3px underline.
+- **Search** presents origin, destination, departure date and passenger count. The arrows turn half a circle when the cities change places.
 - **Actions** use solid coral for the main step and a thin outline for details. The outline turns coral on hover. Disabled buttons fade to 65% opacity.
 - **Forms** keep labels above the inputs. Errors appear in dark red. A dashed line separates the total from other booking details.
-- **Routes and tours** use rounded photographs. Route names and starting fares sit over a dark gradient that deepens on hover. Tour details appear below the image.
+- **Routes** use rounded photographs. Route names and starting fares sit over a dark gradient that deepens on hover.
 - **Departure rows** group the route, time, fare and details link with 16px gaps.
 
 ## Do's and Don'ts
@@ -177,7 +165,6 @@ The white form has the roundest panel corners. Smaller curves distinguish fields
 ### Do:
 
 - **Do** keep a 3px blue focus outline with a 3px gap around the focused control or field.
-- **Do** mirror the direction arrow and align the form with the Arabic reading direction.
 
 ### Don't:
 

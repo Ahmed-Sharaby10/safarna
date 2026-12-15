@@ -3,35 +3,32 @@
 
 ## Platform
 
-web
+Web
 
 ## Stack
 
-Static HTML, CSS, Bootstrap 5, Bootstrap Icons and beginner-friendly vanilla JavaScript.
+HTML, CSS, Bootstrap 5, Bootstrap Icons and beginner-friendly vanilla JavaScript.
 
 ## Users
 
-Travelers in Egypt search for intercity buses and organized tours. A student demonstrates the booking experience and explains the code in class.
+Travelers booking buses within Egypt, and students presenting the booking code in class.
 
-## Product Purpose
+## Product purpose
 
-Let a visitor find a departure, review the total in EGP and reserve demo places. A local administrator can add departures to the same listings.
+Search sample departures, review EGP prices and save a practice ticket in the browser.
 
-## Operating Context
+## Operating context
 
-The approved PLAN.md describes the course demo. All fares, schedules and tickets are illustrative. Profiles and bookings live in one browser. Contact messages are previews.
+The course demonstration uses fictional profiles, fares and bookings saved on one device. Contact messages have a preview step. Departure data is defined in `assets/js/data.js`.
 
-## Brand Commitments
+## Brand
 
-Safarna (سفرنا) uses a colorful Swvl-inspired style. English and Arabic cover the whole flow.
+Safarna uses English, DM Sans, Egyptian destination photographs, coral buttons and navy text.
 
-## Product Principles
+## Principles
 
-- Let visitors browse before choosing a profile.
-- Keep the selected journey when changing language or signing in.
-- Make price, location, time and availability clear before confirmation.
-- Keep code readable enough for a student to trace from a form to a saved booking.
-
-## Accessibility & Inclusion
-
-Make both reading directions usable on phones and desktops with visible labels, keyboard focus and understandable error messages.
+- Allow browsing before sign-in.
+- Carry the selected journey through sign-in.
+- Show time, meeting point, price and availability before confirmation.
+- Keep code readable enough to trace from a form to a saved ticket.
+- Use visible labels, keyboard focus and layouts that fit phones and desktops.

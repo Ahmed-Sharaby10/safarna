@@ -1,3 +1,8 @@
+// Every page loads this file for the navigation and the signed-in traveler.
+const page = document.body.id;
+const siteRoot = page === "home" ? "" : "../";
+const pagesFolder = page === "home" ? "pages/" : "";
+
 // localStorage keeps demo data between visits. sessionStorage belongs to the current tab.
 function readList(name) {
   return JSON.parse(localStorage.getItem("safarna-" + name) || "[]");
@@ -9,7 +14,9 @@ function addRecord(name, item) {
   localStorage.setItem("safarna-" + name, JSON.stringify(records));
 }
 
-const profile = JSON.parse(sessionStorage.getItem("safarnaUser") || "null");
+// A traveler profile always has an email.
+const savedUser = JSON.parse(sessionStorage.getItem("safarnaUser"));
+const profile = savedUser && savedUser.email ? savedUser : null;
 
 function signOut() {
   sessionStorage.removeItem("safarnaUser");
@@ -21,14 +28,10 @@ if (profile) {
   const account = document.getElementById("account");
   const link = document.createElement("a");
   link.href = pagesFolder + "my-bookings.html";
-  link.textContent = translate("My bookings", "حجوزاتي");
-  if (profile.admin) {
-    link.href = pagesFolder + "admin.html";
-    link.textContent = translate("Dashboard", "لوحة التحكم");
-  }
+  link.textContent = "My bookings";
   const button = document.createElement("button");
   button.className = "outline";
-  button.textContent = translate("Sign out", "خروج");
+  button.textContent = "Sign out";
   button.onclick = signOut;
   account.replaceChildren(link, button);
 }
@@ -37,3 +40,9 @@ if (profile) {
 window.addEventListener("pageshow", function (event) {
   if (event.persisted) location.reload();
 });
+
+for (const link of document.querySelectorAll(".navbar-nav a")) {
+  if (link.pathname === location.pathname || (page === "home" && link.href.endsWith("index.html"))) {
+    link.setAttribute("aria-current", "page");
+  }
+}

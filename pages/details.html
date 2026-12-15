@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title data-ar="تفاصيل الرحلة | سفرنا">Details | Safarna</title>
-    <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css" id="bootstrap" />
+    <title>Details | Safarna</title>
+    <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css" />
     <link rel="stylesheet" href="../assets/vendor/bootstrap-icons.css" />
     <link rel="stylesheet" href="../assets/css/styles.css" />
     <link rel="icon" href="../assets/images/mark.svg" />
@@ -14,12 +14,8 @@
       <nav class="container">
         <a class="brand" href="../index.html">
           <img src="../assets/images/mark.svg" width="39" height="43" alt="" />
-          <span data-ar="سفرنا">Safarna</span>
+          Safarna
         </a>
-        <button type="button" id="language">
-          <i class="bi bi-globe2"></i>
-          <span lang="ar" data-ar="English">العربية</span>
-        </button>
         <button
           class="navbar-toggler"
           type="button"
@@ -27,20 +23,20 @@
           data-bs-target="#menu"
           aria-controls="menu"
           aria-expanded="false"
-          aria-label="Menu / القائمة"
+          aria-label="Menu"
         >
           <i class="bi bi-list"></i>
         </button>
         <div class="collapse navbar-collapse" id="menu">
           <div class="navbar-nav">
-            <a href="../index.html" data-ar="الرئيسية">Home</a>
-            <a href="trips.html" data-ar="رحلات الأتوبيس">Bus trips</a>
-            <a href="tours.html" data-ar="الجولات">Tours</a>
-            <a href="contact.html" data-ar="تواصل معنا">Contact us</a>
+            <a href="../index.html">Home</a>
+            <a href="trips.html">Bus trips</a>
+
+            <a href="contact.html">Contact us</a>
           </div>
           <div id="account">
-            <a href="sign-in.html" data-ar="دخول">Sign in</a>
-            <a class="action" href="sign-up.html" data-ar="حساب جديد">Sign up</a>
+            <a href="sign-in.html">Sign in</a>
+            <a class="action" href="sign-up.html">Sign up</a>
           </div>
         </div>
       </nav>
@@ -49,19 +45,19 @@
       <div class="container">
         <article class="panel" id="journey">
           <img id="photo" alt="" hidden />
-          <h1 id="title" data-ar="تفاصيل الرحلة">Trip details</h1>
+          <h1 id="title">Trip details</h1>
           <div id="summary"></div>
           <form id="reservation">
             <label>
-              <span data-ar="عدد المسافرين">Passengers</span>
+              <span>Passengers</span>
               <input name="count" type="number" min="1" max="12" required />
             </label>
             <div class="line total">
-              <span data-ar="الإجمالي">Total</span>
+              <span>Total</span>
               <output id="total"></output>
             </div>
             <p class="error" role="alert"></p>
-            <button class="action" data-ar="احجز الآن">Book now</button>
+            <button class="action">Book now</button>
           </form>
         </article>
       </div>
@@ -70,17 +66,16 @@
       <div class="container d-flex flex-wrap align-items-center gap-3">
         <a class="brand" href="../index.html">
           <img src="../assets/images/mark.svg" width="30" height="34" alt="" />
-          <span data-ar="سفرنا">Safarna</span>
+          Safarna
         </a>
-        <span class="me-auto" data-ar="مشروع تعليمي بأسعار وحجوزات تجريبية">
+        <span class="me-auto">
           Course demo · Sample fares and bookings
         </span>
-        <a href="../index.html#faq" data-ar="الأسئلة الشائعة">FAQs</a>
-        <a href="contact.html" data-ar="تواصل معنا">Contact us</a>
+        <a href="../index.html#faq">FAQs</a>
+        <a href="contact.html">Contact us</a>
       </div>
     </footer>
     <script src="../assets/vendor/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/language.js"></script>
     <script src="../assets/js/storage.js"></script>
     <script src="../assets/js/data.js"></script>
     <script src="../assets/js/booking.js"></script>

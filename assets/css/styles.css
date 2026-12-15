@@ -5,12 +5,6 @@
   font-weight: 100 900;
   font-display: swap;
 }
-@font-face {
-  font-family: Cairo;
-  src: url(../vendor/cairo.woff2);
-  font-weight: 200 1000;
-  font-display: swap;
-}
 :root {
   --navy: #14213d;
   --coral: #cc2140;
@@ -32,10 +26,6 @@ body {
 main {
   flex: 1;
 }
-:lang(ar) {
-  font-family: Cairo, "DM Sans", sans-serif;
-  line-height: 1.65;
-}
 ::selection {
   background: var(--mint);
   color: var(--navy);
@@ -54,9 +44,6 @@ h3,
 .brand {
   font-weight: 800;
   letter-spacing: -0.035em;
-}
-:lang(ar):is(h1, h2, h3, .brand) {
-  letter-spacing: normal;
 }
 h1 {
   font-size: clamp(2rem, 4vw, 3rem);
@@ -91,9 +78,6 @@ summary:hover {
 .date-input:focus-within {
   outline: 3px solid #0968be;
   outline-offset: 3px;
-}
-[dir="rtl"] .bi-arrow-right::before {
-  transform: scaleX(-1);
 }
 .bi::before {
   vertical-align: -0.12em;
@@ -158,16 +142,12 @@ nav.container {
   color: inherit;
 }
 .navbar-nav,
-#account,
-#language {
+#account {
   align-items: center;
   gap: clamp(18px, 2.3vw, 36px);
 }
-.navbar-nav a,
-#language {
-  font-weight: 650;
-}
 .navbar-nav a {
+  font-weight: 650;
   position: relative;
   padding: 10px 0;
 }
@@ -182,8 +162,7 @@ nav.container {
   inset: 100% 0 auto;
   border-radius: 5px;
 }
-#account,
-#language {
+#account {
   display: flex;
   gap: 20px;
 }
@@ -191,33 +170,12 @@ nav.container {
   padding: 11px 24px;
   border-radius: 30px;
 }
-#language {
-  gap: 8px;
-  margin-inline-start: auto;
-  font-size: 16px;
-}
-#language i {
-  font-size: 19px;
-}
 @media (min-width: 992px) {
-  .navbar-expand-lg .navbar-collapse {
-    display: contents !important;
-  }
   .navbar-nav {
-    margin-inline-start: clamp(34px, 5vw, 85px);
-  }
-  #language {
-    order: 2;
+    margin-left: clamp(34px, 5vw, 85px);
   }
   #account {
-    order: 3;
-    margin-inline-start: 22px;
-  }
-  #account::before {
-    content: "";
-    width: 1px;
-    height: 24px;
-    background: var(--line);
+    margin-left: auto;
   }
 }
 footer {
@@ -251,9 +209,6 @@ footer .me-auto {
   background:
     linear-gradient(90deg, rgba(10, 29, 54, 0.73), rgba(16, 43, 72, 0.38) 43%, transparent 75%),
     url(../images/giza.webp) center 53% / cover;
-}
-[dir="rtl"] .hero::before {
-  transform: scaleX(-1);
 }
 .hero .container {
   padding-block: clamp(76px, 7.5vw, 121px) 165px;
@@ -296,27 +251,6 @@ footer .me-auto {
 }
 .home .finder {
   margin-top: -94px;
-}
-.modes {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 19px;
-}
-.modes button {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px 18px;
-  border-radius: 30px;
-  color: var(--muted);
-}
-.modes i {
-  font-size: 19px;
-}
-.modes [aria-pressed="true"],
-.modes button:hover {
-  background: #ffedf0;
-  color: var(--coral);
 }
 .fields {
   display: grid;
@@ -438,7 +372,7 @@ footer .me-auto {
   font-size: 18px;
 }
 
-/* Routes and tours */
+/* Popular routes */
 .section-heading {
   display: flex;
   align-items: center;
@@ -459,14 +393,12 @@ footer .me-auto {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.route,
-.tour {
+.route {
   display: block;
   position: relative;
   font-weight: 500;
 }
-.route img,
-.tour img {
+.route img {
   width: 100%;
   object-fit: cover;
   border-radius: 16px;
@@ -499,17 +431,6 @@ footer .me-auto {
 }
 .route b {
   color: #ffdd7b;
-}
-.tour img {
-  aspect-ratio: 1.7;
-  margin-bottom: 18px;
-}
-.tour p {
-  color: var(--muted);
-  margin-bottom: 8px;
-}
-.tour strong {
-  color: var(--coral);
 }
 .guide {
   margin: 70px 0;
@@ -623,20 +544,6 @@ details p {
 }
 #preview {
   white-space: pre-wrap;
-}
-#admin .panel {
-  max-width: 100%;
-}
-.admin-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 20px;
-}
-#admin label {
-  margin-block: 8px;
-}
-#admin summary {
-  color: var(--coral);
 }
 
 /* Tablet and mobile */
@@ -752,15 +659,6 @@ details p {
     padding: 16px;
     border-radius: 16px;
   }
-  .modes {
-    margin-bottom: 14px;
-    gap: 3px;
-  }
-  .modes button {
-    font-size: 14px;
-    padding: 8px 12px;
-    gap: 6px;
-  }
   .fields {
     gap: 10px;
   }
@@ -826,8 +724,7 @@ details p {
   .page {
     padding: 28px 0 45px;
   }
-  .listing,
-  .admin-fields {
+  .listing {
     grid-template-columns: 1fr;
   }
   footer .me-auto {
