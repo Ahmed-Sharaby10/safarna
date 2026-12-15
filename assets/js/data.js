@@ -25,7 +25,9 @@ function cityOptions(select) {
 
 // Egypt local dates in YYYY-MM-DDTHH:mm format sort in chronological order.
 function egyptNow() {
-  return new Date().toLocaleString("sv-SE", { timeZone: "Africa/Cairo" }).slice(0, 16).replace(" ", "T");
+  const egyptTime = new Date().toLocaleString("sv-SE", { timeZone: "Africa/Cairo" });
+  const dateAndTime = egyptTime.slice(0, 16);
+  return dateAndTime.replace(" ", "T");
 }
 
 function dateAfter(days) {
@@ -48,13 +50,27 @@ const routes = [
 // Each bus departure has a stable ID for its date, even when the sample calendar moves forward.
 function getTrips() {
   const trips = [];
+
+  // Generate departures for today and the next 14 days.
   for (let day = 0; day <= 14; day++) {
     const date = dateAfter(day);
     for (const route of routes) {
-      for (const reverse of [false, true]) {
-        const from = reverse ? route.to : "cairo";
-        const to = reverse ? "cairo" : route.to;
-        const start = date + (reverse ? "T09:00" : "T07:00");
+      // Each route has an outward bus and a separate return bus.
+      for (const isReturnTrip of [false, true]) {
+        let from = "cairo";
+        let to = route.to;
+        let departureTime = "T07:00";
+        let meetingPoint = "Ramses Square";
+
+        if (isReturnTrip) {
+          from = route.to;
+          to = "cairo";
+          departureTime = "T09:00";
+          meetingPoint = "Central bus station";
+        }
+
+        const start = date + departureTime;
+        // Add the route's travel hours to find the arrival date and time.
         const end = new Date(start + "Z");
         end.setUTCHours(end.getUTCHours() + route.hours);
         trips.push({
@@ -63,7 +79,7 @@ function getTrips() {
           to,
           start,
           end: end.toISOString().slice(0, 16),
-          point: reverse ? "Central bus station" : "Ramses Square",
+          point: meetingPoint,
           capacity: 32,
           fare: route.fare,
           photo: to,
@@ -71,8 +87,8 @@ function getTrips() {
       }
     }
   }
-  return trips.sort(function (a, b) {
-    return a.start.localeCompare(b.start);
+  return trips.sort(function (firstTrip, secondTrip) {
+    return firstTrip.start.localeCompare(secondTrip.start);
   });
 }
 
@@ -130,6 +146,6 @@ function line(label, value) {
 function tripSummary(trip) {
   let html = line("Departure", showDate(trip.start) + " · " + showTime(trip.start));
   html += line("Meeting point", city(trip.from) + " · " + escapeText(trip.point));
-  html += line("Arrival", showDate(trip.end) + " ? " + showTime(trip.end));
+  html += line("Arrival", showDate(trip.end) + " · " + showTime(trip.end));
   return html + line("Per person", price(trip.fare));
 }
