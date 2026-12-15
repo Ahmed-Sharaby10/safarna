@@ -11,12 +11,12 @@
 
 | # | الاسم | الدور | الفايلات بتاعته | ملف المذاكرة الخاص بيك |
 | --- | --- | --- | --- | --- |
-| 1 | _(اكتب الاسم)_ | **الرئيسية والتصميم** | `index.html`, `assets/css/styles.css`, Bootstrap | [ملف العضو 1](team/member-1-home-design.md) |
-| 2 | _(اكتب الاسم)_ | **البيانات والرحلات** | `assets/js/data.js` | [ملف العضو 2](team/member-2-data.md) |
-| 3 | _(اكتب الاسم)_ | **البحث والنتايج** | `pages/trips.html`, `assets/js/search.js` | [ملف العضو 3](team/member-3-search.md) |
-| 4 | _(اكتب الاسم)_ | **التفاصيل والحجز** | `pages/details.html`, `pages/booking.html`, `assets/js/booking.js` | [ملف العضو 4](team/member-4-booking.md) |
-| 5 | _(اكتب الاسم)_ | **الحسابات وتواصل معنا** | `pages/sign-in.html`, `pages/sign-up.html`, `pages/contact.html`, `assets/js/account.js`, `assets/js/contact.js` | [ملف العضو 5](team/member-5-accounts-contact.md) |
-| 6 | _(اكتب الاسم)_ | **التذاكر والتخزين** | `pages/confirmation.html`, `pages/my-bookings.html`, `assets/js/tickets.js`, `assets/js/storage.js` | [ملف العضو 6](team/member-6-tickets-storage.md) |
+| 1 | _(احمد هاني)_ | **الرئيسية والتصميم** | `index.html`, `assets/css/styles.css`, Bootstrap | [ملف العضو 1](team/member-1-home-design.md) |
+| 2 | _(محمد بديع)_ | **البيانات والرحلات** | `assets/js/data.js` | [ملف العضو 2](team/member-2-data.md) |
+| 3 | _(حازم ربيع)_ | **البحث والنتايج** | `pages/trips.html`, `assets/js/search.js` | [ملف العضو 3](team/member-3-search.md) |
+| 4 | _(احمد بشير)_ | **التفاصيل والحجز** | `pages/details.html`, `pages/booking.html`, `assets/js/booking.js` | [ملف العضو 4](team/member-4-booking.md) |
+| 5 | _(مصطفي عز)_ | **الحسابات وتواصل معنا** | `pages/sign-in.html`, `pages/sign-up.html`, `pages/contact.html`, `assets/js/account.js`, `assets/js/contact.js` | [ملف العضو 5](team/member-5-accounts-contact.md) |
+| 6 | _(حسام صابر)_ | **التذاكر والتخزين** | `pages/confirmation.html`, `pages/my-bookings.html`, `assets/js/tickets.js`, `assets/js/storage.js` | [ملف العضو 6](team/member-6-tickets-storage.md) |
 
 ```mermaid
 flowchart LR
