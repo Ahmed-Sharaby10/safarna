@@ -2,6 +2,26 @@
 
 Safarna helps a traveler find a bus in Egypt and save a practice ticket. The site uses HTML, CSS, Bootstrap and plain JavaScript.
 
+## Read the code in this order
+
+Study one action at a time. Open the HTML page first, find the input or button, then open its JavaScript file.
+
+| Step | Read | Follow these values |
+| --- | --- | --- |
+| 1 | `contact.js` | Message field, submit event, preview text |
+| 2 | `data.js` | One route, tomorrow's departure, fare and capacity |
+| 3 | `search.js` | Search values, matching trips, result rows |
+| 4 | `account.js` | Email input, matching user, saved profile |
+| 5 | `booking.js` | Passenger count, total, available seats, saved booking |
+| 6 | `tickets.js` | Traveler's tickets, booking reference, displayed ticket |
+| 7 | `storage.js` | Saving lists, reading lists and updating navigation |
+
+The search for a user, trip or ticket uses a `for` loop. Each loop checks records one at a time. When it finds the requested record, `break` stops that loop. In `findTrips`, `continue` skips a departure that fails a search condition and checks the next departure.
+
+`JSON.stringify` turns a list or object into text for browser storage. `JSON.parse` turns the saved text back into a list or object. `query.get("id")` reads the selected trip ID from the page URL.
+
+Near the end of `booking.js`, `navigator.locks` lets browser tabs take turns confirming bookings. The function called `confirm` checks seats again and saves the ticket. `await` waits for the browser to give this tab its turn. Start by following the total calculation, then study this part when the rest of checkout makes sense.
+
 ## Try it first
 
 1. Search for Cairo to Alexandria tomorrow with two passengers.

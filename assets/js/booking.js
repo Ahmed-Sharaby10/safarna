@@ -17,9 +17,14 @@ function saveBooking(trip, count) {
 }
 
 function showReservation() {
-  const trip = getTrips().find(function (item) {
-    return item.id === query.get("id");
-  });
+  const selectedTripId = query.get("id");
+  let trip = null;
+  for (const availableTrip of getTrips()) {
+    if (availableTrip.id === selectedTripId) {
+      trip = availableTrip;
+      break;
+    }
+  }
   if (!trip || trip.start <= egyptNow()) {
     document.getElementById("journey").innerHTML =
       `<h1>Departure unavailable</h1>
@@ -50,12 +55,18 @@ function showReservation() {
 
   function updateTotal() {
     const count = Number(input.value);
-    const left = placesLeft(trip);
-    document.getElementById("total").value = price(calculateTotal(trip.fare, count));
-    availability.textContent = left ? seatLabel(left) : "";
+    const availableSeats = placesLeft(trip);
+    const total = calculateTotal(trip.fare, count);
+    document.getElementById("total").value = price(total);
+    availability.textContent = "";
+    if (availableSeats > 0) {
+      availability.textContent = seatLabel(availableSeats);
+    }
+
     error.textContent = "";
-    if (left === 0) error.textContent = "Sold out";
-    else if (count > left) {
+    if (availableSeats === 0) {
+      error.textContent = "Sold out";
+    } else if (count > availableSeats) {
       error.textContent = "Reduce the passenger count to continue.";
     } else if (!input.validity.valid) {
       error.textContent = "Choose 1 to 12 passengers.";
@@ -63,7 +74,7 @@ function showReservation() {
     if (trip.start <= egyptNow()) {
       error.textContent = "This trip has departed.";
     }
-    button.disabled = Boolean(error.textContent);
+    button.disabled = error.textContent !== "";
   }
 
   input.oninput = updateTotal;
@@ -77,15 +88,21 @@ function showReservation() {
       return;
     }
     button.disabled = true;
-    // Check seats inside one browser lock so two tabs cannot take the last place.
+    // Recheck availability immediately before saving the ticket.
     function confirm() {
       updateTotal();
-      if (button.disabled) return;
+      if (button.disabled) {
+        return;
+      }
       button.disabled = true;
       saveBooking(trip, count);
     }
-    if (navigator.locks) await navigator.locks.request("safarna-booking", confirm);
-    else confirm();
+    // A browser lock lets tabs take turns when confirming bookings.
+    if (navigator.locks) {
+      await navigator.locks.request("safarna-booking", confirm);
+    } else {
+      confirm();
+    }
   };
 }
 

@@ -1,16 +1,16 @@
 function myTickets() {
-  const tickets = readList("bookings").filter(function (ticket) {
-    return (
-      ticket.email === profile.email &&
-      ticket.demo === profile.demo &&
-      Boolean(ticket.trip.end)
-    );
-  });
+  const tickets = [];
+  for (const ticket of readList("bookings")) {
+    const belongsToTraveler = ticket.email === profile.email && ticket.demo === profile.demo;
+    const isBusTicket = Boolean(ticket.trip.end);
 
-  // Show the English meeting point from older saved bus tickets.
-  for (const ticket of tickets) {
-    const trip = ticket.trip;
-    if (Array.isArray(trip.point)) trip.point = trip.point[0];
+    if (belongsToTraveler && isBusTicket) {
+      // Older bus tickets stored the meeting point in two languages.
+      if (Array.isArray(ticket.trip.point)) {
+        ticket.trip.point = ticket.trip.point[0];
+      }
+      tickets.push(ticket);
+    }
   }
   return tickets;
 }
@@ -19,9 +19,20 @@ function showBookings() {
   document.getElementById("traveler").textContent = profile.name;
   const upcoming = document.getElementById("upcoming");
   const past = document.getElementById("past");
-  for (const ticket of myTickets().reverse()) {
+  const tickets = myTickets();
+  tickets.reverse();
+  let upcomingCount = 0;
+  let pastCount = 0;
+
+  for (const ticket of tickets) {
     const trip = ticket.trip;
-    const section = trip.start > egyptNow() ? upcoming : past;
+    let section = past;
+    if (trip.start > egyptNow()) {
+      section = upcoming;
+      upcomingCount++;
+    } else {
+      pastCount++;
+    }
     section.innerHTML += `<article class="listing">
       <h3>${tripTitle(trip)}</h3>
       <div>${showDate(trip.start)} · ${showTime(trip.start)}</div>
@@ -29,19 +40,24 @@ function showBookings() {
       <a class="outline" href="confirmation.html?ref=${ticket.ref}">Open ticket</a>
     </article>`;
   }
-  if (upcoming.children.length === 1) {
+  if (upcomingCount === 0) {
     upcoming.insertAdjacentHTML(
       "beforeend",
       "<p>No upcoming bookings yet.</p>",
     );
   }
-  past.hidden = past.children.length === 1;
+  past.hidden = pastCount === 0;
 }
 
 function showTicket() {
-  const ticket = myTickets().find(function (item) {
-    return item.ref === query.get("ref");
-  });
+  const bookingReference = query.get("ref");
+  let ticket = null;
+  for (const savedTicket of myTickets()) {
+    if (savedTicket.ref === bookingReference) {
+      ticket = savedTicket;
+      break;
+    }
+  }
   const box = document.getElementById("ticket");
   if (!ticket) {
     box.textContent = "Ticket unavailable for this profile.";

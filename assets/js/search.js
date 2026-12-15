@@ -12,21 +12,34 @@ to.add(new Option("All destinations", ""));
 cityOptions(from);
 cityOptions(to);
 for (let i = 1; i <= 12; i++) {
-  const text = i === 1 ? "1 passenger" : i + " passengers";
+  let text = i + " passengers";
+  if (i === 1) {
+    text = "1 passenger";
+  }
   countField.add(new Option(text, i));
 }
 
-from.value = home ? "cairo" : query.get("from") || "";
-to.value = home ? "alexandria" : query.get("to") || "";
+// Results pages reuse the search values from the URL.
+from.value = query.get("from") || "";
+to.value = query.get("to") || "";
 dateField.min = dateAfter(0);
-dateField.value = home ? dateAfter(1) : query.get("date") || "";
+dateField.value = query.get("date") || "";
+if (home) {
+  from.value = "cairo";
+  to.value = "alexandria";
+  dateField.value = dateAfter(1);
+}
 countField.value = query.get("count") || "1";
-if (!countField.value) countField.value = "1";
+if (!countField.value) {
+  countField.value = "1";
+}
 
 function updateDate() {
-  document.getElementById("dateText").textContent = dateField.value
-    ? showDate(dateField.value)
-    : "Any date";
+  let dateText = "Any date";
+  if (dateField.value) {
+    dateText = showDate(dateField.value);
+  }
+  document.getElementById("dateText").textContent = dateText;
 }
 dateField.onchange = updateDate;
 // Let keyboard users open the same calendar as pointer users.
@@ -73,6 +86,7 @@ function findTrips() {
   const destination = query.get("to");
   const date = query.get("date");
   const now = egyptNow();
+  // Skip departures that do not match. Keep the others in the results.
   for (const trip of trips) {
     if (trip.start <= now) continue;
     if (origin && trip.from !== origin) continue;
@@ -86,7 +100,10 @@ function findTrips() {
 function busRow(trip, count) {
   const left = placesLeft(trip);
   const seats = seatLabel(left);
-  const arrival = trip.start.slice(0, 10) === trip.end.slice(0, 10) ? "" : showDate(trip.end);
+  let arrival = "";
+  if (trip.start.slice(0, 10) !== trip.end.slice(0, 10)) {
+    arrival = showDate(trip.end);
+  }
   return `<article class="listing">
   <div><h3>${tripTitle(trip)}</h3>${trip.point}</div>
   <div><b>${showDate(trip.start)}</b><br>${showTime(trip.start)} <i class="bi bi-arrow-right"></i> ${showTime(trip.end)} ${arrival}</div>
@@ -101,7 +118,10 @@ function showListing() {
   const count = Number(countField.value);
   const reset = document.getElementById("reset");
   reset.href = page + ".html";
-  const label = matches.length === 1 ? " result" : " results";
+  let label = " results";
+  if (matches.length === 1) {
+    label = " result";
+  }
   document.getElementById("resultTitle").textContent = matches.length + label;
   if (!matches.length) {
     results.innerHTML = `<p>No departures found. Try a different city or date.</p>`;
@@ -111,5 +131,8 @@ function showListing() {
   }
 }
 
-if (home) showHome();
-else showListing();
+if (home) {
+  showHome();
+} else {
+  showListing();
+}

@@ -56,8 +56,14 @@ function getTrips() {
 
   for (const route of routes) {
     const start = date + "T" + route.time;
+    // Add the travel hours to the departure time to calculate arrival.
     const end = new Date(start + "Z");
     end.setUTCHours(end.getUTCHours() + route.hours);
+
+    let meetingPoint = "Central bus station";
+    if (route.from === "cairo") {
+      meetingPoint = "Ramses Square";
+    }
 
     trips.push({
       id: route.from + "-" + route.to + date,
@@ -65,7 +71,7 @@ function getTrips() {
       to: route.to,
       start,
       end: end.toISOString().slice(0, 16),
-      point: route.from === "cairo" ? "Ramses Square" : "Central bus station",
+      point: meetingPoint,
       capacity: 32,
       fare: route.fare,
       photo: route.to,
@@ -77,7 +83,9 @@ function getTrips() {
 function placesLeft(trip) {
   let places = trip.capacity;
   for (const booking of readList("bookings")) {
-    if (booking.trip.id === trip.id) places -= booking.count;
+    if (booking.trip.id === trip.id) {
+      places = places - booking.count;
+    }
   }
   return places;
 }
@@ -87,8 +95,12 @@ function tripTitle(trip) {
 }
 
 function seatLabel(places) {
-  if (places === 0) return "Sold out";
-  if (places === 1) return "1 seat left";
+  if (places === 0) {
+    return "Sold out";
+  }
+  if (places === 1) {
+    return "1 seat left";
+  }
   return places + " seats left";
 }
 

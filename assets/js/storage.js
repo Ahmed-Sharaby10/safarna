@@ -1,22 +1,34 @@
 // Every page loads this file for the navigation and the signed-in traveler.
 const page = document.body.id;
-const siteRoot = page === "home" ? "" : "../";
-const pagesFolder = page === "home" ? "pages/" : "";
+let siteRoot = "../";
+let pagesFolder = "";
+if (page === "home") {
+  siteRoot = "";
+  pagesFolder = "pages/";
+}
 
 // localStorage keeps demo data between visits. sessionStorage belongs to the current tab.
 function readList(name) {
-  return JSON.parse(localStorage.getItem("safarna-" + name) || "[]");
+  const savedList = localStorage.getItem("safarna-" + name);
+  if (!savedList) {
+    return [];
+  }
+  return JSON.parse(savedList);
 }
 
 function addRecord(name, item) {
   const records = readList(name);
   records.push(item);
-  localStorage.setItem("safarna-" + name, JSON.stringify(records));
+  const savedList = JSON.stringify(records);
+  localStorage.setItem("safarna-" + name, savedList);
 }
 
 // A traveler profile always has an email.
 const savedUser = JSON.parse(sessionStorage.getItem("safarnaUser"));
-const profile = savedUser && savedUser.email ? savedUser : null;
+let profile = null;
+if (savedUser && savedUser.email) {
+  profile = savedUser;
+}
 
 function signOut() {
   sessionStorage.removeItem("safarnaUser");
